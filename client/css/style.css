@@ -413,6 +413,21 @@ body:has(.login) .button button:hover { background: #FFFBC2; }
 /* --------------- PAGE: BATTLEMAP --------------- */
 /* --------------- PAGE: CAMPAIGN-CHARACTERS --------------- */
 /* --------------- PAGE: CAMPAIGN --------------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  padding: 32px 24px;
+}
+
+#active-count {
+  font-weight: 600;
+  color: var(--yellow);
+}
+
+
+
 /* --------------- PAGE: CHARACTER-BUILDER --------------- */
 /* --------------- PAGE: CHARACTER-EDITOR --------------- */
 /* --------------- PAGE: CHARACTER-SHEET --------------- */
