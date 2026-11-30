@@ -8,15 +8,37 @@
       <title></title>
   </head>
   <body>
-    <h1 id="session-title">Loading...</h1>
-<p id="session-details"></p>
+    <h3 id="session-title">Campaign 1</h3>
+    <h4 id="session-details"></h4>
+    <table id="character-info">
+      <thread>
+        <td>Initiative: 100</td>
+        <td>Description: Unknown</td>
+        <td>HP: 100/100</td>
+        <td>AC: +10</td>
+        <td>Edit</td>
+    </table>
+    <div id="battle-map">
+      <!-- slideshow for battlemaps and other pictures -->
+    </div>
+    <table id="player-menu">
+      <td>Action Log</td>
+      <td>Upload</td>
+      <td>Previous Img</td>
+      <td>Next Img</td>
+      <td>Tokens</td>
+      <td>Character Sheet</td>
+      <td>Notes</td>
+      <td>Help</td>
+    </table>
+
 
 <script>
   // Your saved data (could also come from localStorage or a JSON file)
   const savedSessions = {
-    session_1: { title: "Project Alpha", details: "Progress: 80% complete." },
-    session_2: { title: "Project Beta",  details: "Progress: 25% complete." },
-    session_3: { title: "Project Gamma", details: "Status: Just started." }
+    session_1: { title: "Campaign 1", details: "Progress: 80% complete." },
+    session_2: { title: "Campaign 2",  details: "Progress: 25% complete." },
+    session_3: { title: "Campaign 3", details: "Status: Just started." }
   };
 
   // Retrieve the ID saved by the button click
