@@ -413,6 +413,43 @@ body:has(.login) .button button {
 body:has(.login) .button button:hover { background: #FFFBC2; }
 
 /* --------------- PAGE: BATTLEMAP --------------- */
+
+#battlemap {
+    position: relative;
+    height: 500px;
+    background: var(--panel-edge) center / contain no-repeat;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+#grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, #ffffff40 1px, transparent 1px),
+        linear-gradient(to bottom, #ffffff40 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+#battlemap .token {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background: var(--yellow);
+    color: var(--dark);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    cursor: grab;
+    touch-action: none;
+}
+
+#actionLog {
+    height: 120px;
+    overflow-y: auto;
+}
+
 /* --------------- PAGE: CAMPAIGN-CHARACTERS --------------- */
 /* --------------- PAGE: CAMPAIGN --------------- */
 
@@ -784,6 +821,73 @@ span.db-tile { cursor: default; }
 }
 
 /* --------------- PAGE: DICE --------------- */
+
+.dice-layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 60px;
+    padding: 40px;
+}
+
+.dice-display {
+    text-align: center;
+    width: 300px;
+}
+
+.dice-display img {
+    width: 220px;
+}
+
+.dice-menu {
+    background: var(--panel);
+    border-radius: 20px;
+    padding: 25px;
+    width: 350px;
+    box-shadow: var(--shadow);
+}
+
+.dice-count {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dice-types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.dice-menu button {
+    background: var(--pill);
+    color: var(--dark);
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+}
+
+.dice-menu button:hover {
+    background: white;
+}
+
+.dice-menu button.selected {
+    background: var(--yellow);
+}
+
+.dice-menu #rollButton {
+    background: var(--yellow);
+    width: 100%;
+    margin-top: 20px;
+}
+
+.dice-display #result {
+    color: var(--yellow);
+    font-size: 40px;
+}
+
 /* --------------- PAGE: INITIATIVE --------------- */
 
 

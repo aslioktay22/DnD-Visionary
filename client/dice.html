@@ -6,83 +6,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Dice · D&D: Visionary</title>
-
-    <style>
-        .dice-layout {
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 60px;
-            padding: 40px;
-        }
-
-        .dice-display {
-            text-align: center;
-            width: 300px;
-        }
-
-        .dice-display img {
-            width: 220px;
-        }
-
-        .dice-menu {
-            background: var(--panel);
-            border-radius: 20px;
-            padding: 25px;
-            width: 350px;
-            box-shadow: var(--shadow);
-        }
-
-        .dice-count {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .dice-types {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-        }
-
-        .dice-menu button {
-            background: var(--pill);
-            color: var(--dark);
-            border: none;
-            border-radius: 8px;
-            padding: 12px;
-            cursor: pointer;
-        }
-
-        .dice-menu button:hover {
-            background: white;
-        }
-
-        .dice-menu button.selected {
-            background: var(--yellow);
-        }
-
-        #rollButton {
-            background: var(--yellow);
-            width: 100%;
-            margin-top: 20px;
-        }
-
-        #result {
-            color: var(--yellow);
-            font-size: 40px;
-        }
-    </style>
 </head>
-
 <body>
-
     <header class="site-header">
-        <span class="logo" data-text="Dice Roller">
-            Dice Roller
-        </span>
-
+        <span class="logo" data-text="Dice Roller">Dice Roller</span>
         <nav class="site-nav">
             <a href="main.html" class="pill">Dashboard</a>
             <a href="campaign.html" class="pill">Back to Campaign</a>
@@ -90,11 +17,9 @@
     </header>
 
     <main class="dice-layout">
-
         <section class="dice-display">
             <h2>Dice</h2>
             <img src="images/d20-dice.png" alt="Purple dice">
-
             <h2 id="result" aria-live="polite">--</h2>
             <p id="rollDetails">Roll the dice to begin!</p>
         </section>
@@ -104,7 +29,6 @@
 
             <div class="dice-count">
                 <span>Number of Dice</span>
-
                 <button onclick="changeCount(-1)">-</button>
                 <span id="diceCount">1</span>
                 <button onclick="changeCount(1)">+</button>
@@ -118,18 +42,13 @@
                 <button onclick="selectDice(8, this)">d8</button>
                 <button onclick="selectDice(10, this)">d10</button>
                 <button onclick="selectDice(12, this)">d12</button>
-                <button class="selected"
-                    onclick="selectDice(20, this)">d20</button>
+                <button class="selected" onclick="selectDice(20, this)">d20</button>
             </div>
 
-            <button id="rollButton" onclick="rollDice()">
-                Roll Dice
-            </button>
+            <button id="rollButton" onclick="rollDice()">Roll Dice</button>
         </section>
-
     </main>
 
     <script src="js/dice.js"></script>
-
 </body>
 </html>
