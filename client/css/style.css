@@ -890,6 +890,41 @@ span.db-tile { cursor: default; }
 
 /* --------------- PAGE: INITIATIVE --------------- */
 
+.initiative-panel {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+.initiative-panel input {
+    margin-bottom: 10px;
+}
+
+#initiativeList {
+    padding-left: 30px;
+}
+
+#initiativeList li {
+    background: var(--panel-edge);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+#initiativeList li.active-turn {
+    background: var(--yellow);
+    color: var(--dark);
+}
+
+#initiativeList button {
+    float: right;
+    background: var(--pill);
+    color: var(--dark);
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
 
 
 

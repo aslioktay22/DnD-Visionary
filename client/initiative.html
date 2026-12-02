@@ -8,6 +8,32 @@
     <title>Initiative · D&amp;D: Visionary</title>
 </head>
 <body>
-    
+     <header class="site-header">
+        <span class="logo" data-text="Initiative">Initiative</span>
+        <nav class="site-nav">
+            <a href="campaign.html" class="pill">Campaigns</a>
+            <a href="battlemap.html" class="pill">Battlemap</a>
+            <a href="dice.html" class="pill">Dice</a>
+        </nav>
+    </header>
+
+    <main class="card initiative-panel">
+        <h2>Initiative Tracker</h2>
+
+        <input class="input" id="characterName" placeholder="Character Name">
+        <input class="input" id="initiativeScore" type="number" placeholder="Initiative">
+
+        <button class="btn btn-yellow" onclick="addCharacter()">Add Character</button>
+
+        <h3 id="currentTurn">Current Turn: None</h3>
+        <h3 id="roundNumber">Round: 1</h3>
+
+        <ol id="initiativeList"></ol>
+
+        <button class="btn btn-yellow" onclick="nextTurn()">Next Turn</button>
+        <button class="btn btn-yellow" onclick="resetInitiative()">Reset</button>
+    </main>
+
+    <script src="js/initiative.js"></script>
 </body>
 </html>
