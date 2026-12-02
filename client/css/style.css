@@ -25,6 +25,8 @@ button, input, select, textarea { font: inherit; }
 }
 
 * { box-sizing: border-box; }
+/* Anything marked "hidden" in HTML or JS stays hidden, no matter what */
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -33,6 +35,13 @@ body {
   color: var(--text);
   font-family: var(--font-body);
   line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+}
+
+body > main {
+  flex: 1 0 auto;
+  width: 100%;
 }
 
 a { color: var(--yellow); }
@@ -308,7 +317,6 @@ a:hover { color: var(--color-1); }
 /* --------------- PAGE: LOGIN + SIGN UP --------------- */
 
 .auth {
-  min-height: 100vh;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -927,6 +935,102 @@ span.db-tile { cursor: default; }
     cursor: pointer;
 }
 
+/* --------------- FOOTER (all pages) --------------- */
+.site-footer {
+  padding: 24px 16px 32px;
+  text-align: center;
+  font-family: var(--font-button);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.site-footer p { margin: 0; }
+
+/* --------------- PAGE: FEEDBACK --------------- */
+.feedback {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.feedback-card p { margin-bottom: 20px; }
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.feedback-form .input { width: 100%; }
+
+.feedback-form textarea.input {
+  min-height: 140px;
+  padding: 12px 18px;
+  resize: vertical;
+  font-family: var(--font-body);
+  font-size: 17px;
+}
+
+.feedback-form select.input { cursor: pointer; }
+
+.optional {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+/* Rating: 1–5 pills */
+.rating {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rating legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-family: var(--font-button);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.rating-options {
+  display: flex;
+  gap: 10px;
+}
+
+.rating-options input {
+  position: absolute;
+  opacity: 0;
+}
+
+.rating-options label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--pill);
+  color: var(--dark);
+  font-family: var(--font-button);
+  font-weight: 600;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 3px 5px rgba(20, 10, 40, 0.35);
+}
+
+.rating-options input:checked + label {
+  background: var(--yellow);
+  outline: 2px solid var(--dark);
+}
+
+.rating-options input:focus-visible + label {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.feedback-thanks { text-align: center; }
 
 
 /* OTHER DEVICES (smaller screens) */
