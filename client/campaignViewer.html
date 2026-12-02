@@ -7,30 +7,59 @@
       <title></title>
   </head>
   <body>
-    <h3 id="session-title">Campaign 1</h3>
-    <h4 id="session-details"></h4>
+    <!-- <h3 id="session-title">Campaign 1</h3> -->
+    <!-- <h4 id="session-details"></h4> -->
     <table id="character-info">
-      <thread>
-        <td>Initiative: 100</td>
-        <td>Description: Unknown</td>
-        <td>HP: 100/100</td>
-        <td>AC: +10</td>
-        <td>Edit</td>
+      <thead>
+        <tr>
+          <td>Initiative: 100</td>
+          <td>Description: Unknown</td>
+          <td>HP: 100/100</td>
+          <td>AC: +10</td>
+          <td>Edit</td>
+        </tr>
+      </thead>
     </table>
     <div id="battle-map">
       <!-- slideshow for battlemaps and other pictures -->
     </div>
     <table id="player-menu">
-      <td>Action Log</td>
-      <td>Upload</td>
-      <td>Previous Img</td>
-      <td>Next Img</td>
-      <td>Tokens</td>
-      <td>Character Sheet</td>
-      <td>Notes</td>
-      <td>Help</td>
+      <thead>
+        <tr>
+          <td>Action Log</td>
+          <td>Upload</td>
+          <td>Previous Image</td>
+          <td>Next Image</td>
+          <td>Tokens</td>
+          <td>Character Sheet</td>
+          <td>Notes</td>
+          <td>Help</td>
+        </tr>
+      </thead>
     </table>
+    <style>
+      #character-info {
+        width: 100%;
+        border-collapse: collapse;
+      }
 
+      #character-info td {
+        border: 1px solid #ddd;
+        padding: 8px;
+      }
+
+      #player-menu {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 550px;
+      }
+
+      #player-menu td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: center;
+      }
+    </style>
 
 <script>
   // Your saved data (could also come from localStorage or a JSON file)
