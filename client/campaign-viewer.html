@@ -22,20 +22,125 @@
       </thead>
     </table>
     <div id="battle-map">
-      <!-- slideshow for battlemaps and other pictures -->
-       <a href="battlemap.html" class="btn btn-yellow">Open Battlemap</a>
+      <!-- main screen and sidebar -->
+       <iframe name="frame" src="dice.html" width="100%" height="500" style="border:none;"></iframe>
     </div>
+
+
+
+
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .main-content {
+      padding: 24px;
+      margin-right: 260px;
+      transition: margin-right 0.3s ease;
+    }
+
+    body.sidebar-closed .main-content {
+      margin-right: 0;
+    }
+
+    .toggle-btn {
+      padding: 8px 14px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 260px;
+      height: 100vh;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: translateX(0);
+      transition: transform 0.3s ease;
+      z-index: 1000;
+    }
+
+    .sidebar.closed {
+      transform: translateX(100%);
+    }
+
+    .sidebar a {
+      color: inherit;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 6px;
+    }
+
+    .sidebar a:hover {
+      background: #334155;
+    }
+  </style>
+
+  <main class="main-content">
+    <button id="toggleSidebar" class="toggle-btn" aria-expanded="true" aria-controls="rightSidebar">
+      Toggle Sidebar
+    </button>
+    <h1>Main Content</h1>
+    <p>Click the button to slide the right sidebar in and out.</p>
+  </main>
+
+  <aside id="rightSidebar" class="sidebar" aria-label="Right Sidebar">
+    <h2>Menu</h2>
+    <a href="#overview">Overview</a>
+    <a href="#reports">Reports</a>
+    <a href="#settings">Settings</a>
+  </aside>
+
+  <script>
+    const toggleBtn = document.getElementById("toggleSidebar");
+    const sidebar = document.getElementById("rightSidebar");
+
+    toggleBtn.addEventListener("click", () => {
+      const isClosed = sidebar.classList.toggle("closed");
+      document.body.classList.toggle("sidebar-closed", isClosed);
+      toggleBtn.setAttribute("aria-expanded", String(!isClosed));
+    });
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <table id="player-menu">
       <thead>
         <tr>
-          <td>Action Log</td>
-          <td>Upload</td>
-          <td>Previous Image</td>
-          <td>Next Image</td>
-          <td>Tokens</td>
-          <td>Character Sheet</td>
-          <td>Notes</td>
-          <td>Help</td>
+          <a>Action Log</a>
+          <a href="battlemap.html" target="frame">Battle Map</a>
+          <a>Tokens</a>
+          <a href="dice.html" target="frame">Dice Roller</a>
+          <a>Inventory</a>
+          <a>Notes</a>
+          <a>Help</a>
         </tr>
       </thead>
     </table>
@@ -53,7 +158,9 @@
       #player-menu {
         width: 100%;
         border-collapse: collapse;
-        margin-top: 550px;
+        position: right;
+        left: 0;
+        width: 100%;
       }
 
       #player-menu td {
@@ -62,24 +169,22 @@
         text-align: center;
       }
     </style>
+    <script>
+      // Your saved data (could also come from localStorage or a JSON file)
+      const savedSessions = {
+        session_1: { title: "Campaign 1", details: "Progress: 80% complete." },
+        session_2: { title: "Campaign 2",  details: "Progress: 25% complete." },
+        session_3: { title: "Campaign 3", details: "Status: Just started." }
+      };
 
-<script>
-  // Your saved data (could also come from localStorage or a JSON file)
-  const savedSessions = {
-    session_1: { title: "Campaign 1", details: "Progress: 80% complete." },
-    session_2: { title: "Campaign 2",  details: "Progress: 25% complete." },
-    session_3: { title: "Campaign 3", details: "Status: Just started." }
-  };
+      // Retrieve the ID saved by the button click
+      const activeId = sessionStorage.getItem('activeCampaign') || 'session_1';
+      const currentData = savedSessions[activeId];
 
-  // Retrieve the ID saved by the button click
-  const activeId = sessionStorage.getItem('activeCampaign') || 'session_1';
-  const currentData = savedSessions[activeId];
-
-  // Populate the shared HTML
-  document.getElementById('session-title').textContent = currentData.title;
-  document.getElementById('session-details').textContent = currentData.details;
-</script>
-
+      // Populate the shared HTML
+      document.getElementById('session-title').textContent = currentData.title;
+      document.getElementById('session-details').textContent = currentData.details;
+    </script>
   </body>
 </html>
 
