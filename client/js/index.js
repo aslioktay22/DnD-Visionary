@@ -1,102 +1,52 @@
-let currentSection = "login";
+// Opening the login page logs you out
+sessionStorage.removeItem("loggedInUser");
+sessionStorage.removeItem("userRole");
 
-let users = JSON.parse(localStorage.getItem("users")) || [];
-
-let adminExists = users.some(user => user.username === "admin");
-
-if (!adminExists) {
-    users.push({
-        name: "Administrator",
-        username: "admin",
-        password: "123",
-        role: "admin"
-    });
-
-    localStorage.setItem("users", JSON.stringify(users));
+function getUsers() {
+  try {
+    return JSON.parse(localStorage.getItem("users")) || [];
+  } catch (error) {
+    return [];
+  }
 }
 
-function showLogin() {
-    currentSection = "login";
-
-    document.getElementById("login").style.display = "block";
-    document.getElementById("register").style.display = "none";
+function saveUsers(users) {
+  localStorage.setItem("users", JSON.stringify(users));
 }
 
-function showRegister() {
-    currentSection = "register";
-
-    document.getElementById("login").style.display = "none";
-    document.getElementById("register").style.display = "block";
+// Make sure the admin account exists
+const users = getUsers();
+if (!users.some(user => user.username === "admin")) {
+  users.push({ name: "Administrator", username: "admin", password: "123", role: "admin" });
+  saveUsers(users);
 }
 
-function submitForm() {
+const loginForm = document.getElementById("login-form");
+const loginMessage = document.getElementById("login-message");
 
-    let users = JSON.parse(localStorage.getItem("users")) || [];
+loginForm.addEventListener("submit", (event) => {
+  event.preventDefault();          // stop the page from reloading
+  loginMessage.textContent = "";
 
-    if (currentSection === "login") {
+  const username = document.getElementById("loginUsername").value.trim();
+  const password = document.getElementById("loginPassword").value;
 
-        let username = document.getElementById("loginUsername").value.trim();
-        let password = document.getElementById("loginPassword").value;
+  if (!username || !password) {
+    loginMessage.textContent = "Please enter your username and password.";
+    return;
+  }
 
-        let user = users.find(u =>
-            u.username.toLowerCase() === username.toLowerCase() &&
-            u.password === password
-        );
+  const user = getUsers().find(u =>
+    u.username.toLowerCase() === username.toLowerCase() &&
+    u.password === password
+  );
 
-        if (user) {
-            sessionStorage.setItem("loggedInUser", user.username);
-            sessionStorage.setItem("userRole", user.role || "user");
+  if (!user) {
+    loginMessage.textContent = "Incorrect username or password.";
+    return;
+  }
 
-            window.location.href = "main.html";
-        }
-        else {
-            alert("Incorrect username or password.");
-        }
-    }
-
-    else if (currentSection === "register") {
-
-        let name = document.getElementById("registerName").value.trim();
-        let username = document.getElementById("registerUsername").value.trim();
-        let password = document.getElementById("registerPassword").value;
-
-        if (name === "" || username === "" || password === "") {
-            alert("Please fill in all fields.");
-            return;
-        }
-
-        let existingUser = users.find(u =>
-            u.username.toLowerCase() === username.toLowerCase()
-        );
-
-        if (existingUser) {
-            alert("That username is already taken!");
-            return;
-        }
-
-        let newUser = {
-            name: name,
-            username: username,
-            password: password,
-            role: "user"
-        };
-
-        users.push(newUser);
-
-        localStorage.setItem("users", JSON.stringify(users));
-
-        sessionStorage.setItem("loggedInUser", username);
-        sessionStorage.setItem("userRole", "user");
-
-        window.location.href = "main.html";
-    }
-}
-
-showLogin();
-
-function logout() {
-    sessionStorage.removeItem("loggedInUser");
-    sessionStorage.removeItem("userRole");
-
-    window.location.href = "index.html";
-}
+  sessionStorage.setItem("loggedInUser", user.username);
+  sessionStorage.setItem("userRole", user.role || "user");
+  window.location.href = "main.html";
+});
