@@ -1,6 +1,11 @@
 /* This makes sure that the code is formatted correctly when someone enters letters
 in lowercase, and gives an error with a clear message if the length/format isn't right. */
 
+// Not logged in? Go to the login page
+if (!sessionStorage.getItem("loggedInUser")) {
+  window.location.href = "index.html";
+}
+
 const codeInput = document.getElementById("session-code");
 const joinForm = codeInput.closest("form");
 

@@ -1,12 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="icon" href="images/Favicon.png">
     <link rel="stylesheet" href="css/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Dice · D&amp;D: Visionary</title>
+    <title>The Dice · D&D: Visionary</title>
 </head>
 <body>
-    
+    <header class="site-header">
+        <span class="logo" data-text="Dice Roller">Dice Roller</span>
+        <nav class="site-nav">
+            <a href="main.html" class="pill">Dashboard</a>
+            <a href="campaign.html" class="pill">Back to Campaign</a>
+        </nav>
+    </header>
+
+    <main class="dice-layout">
+        <section class="dice-display">
+            <h2>Dice</h2>
+            <img src="images/d20-dice.png" alt="Purple dice">
+            <h2 id="result" aria-live="polite">--</h2>
+            <p id="rollDetails">Roll the dice to begin!</p>
+        </section>
+
+        <section class="dice-menu">
+            <h2>Menu</h2>
+
+            <div class="dice-count">
+                <span>Number of Dice</span>
+                <button onclick="changeCount(-1)">-</button>
+                <span id="diceCount">1</span>
+                <button onclick="changeCount(1)">+</button>
+            </div>
+
+            <h3>Dice Type</h3>
+
+            <div class="dice-types">
+                <button onclick="selectDice(4, this)">d4</button>
+                <button onclick="selectDice(6, this)">d6</button>
+                <button onclick="selectDice(8, this)">d8</button>
+                <button onclick="selectDice(10, this)">d10</button>
+                <button onclick="selectDice(12, this)">d12</button>
+                <button class="selected" onclick="selectDice(20, this)">d20</button>
+            </div>
+
+            <button id="rollButton" onclick="rollDice()">Roll Dice</button>
+        </section>
+    </main>
+
+    <script src="js/dice.js"></script>
 </body>
 </html>

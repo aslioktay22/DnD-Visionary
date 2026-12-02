@@ -305,114 +305,152 @@ a:hover { color: var(--color-1); }
   outline-offset: 2px;
 }
 
-/* --------------- PAGE: LOGIN (INDEX) --------------- */
+/* --------------- PAGE: LOGIN + SIGN UP --------------- */
 
-body:has(.login) {
-  display: grid;
-  grid-template-columns: minmax(0, 460px) minmax(0, 340px);
-  grid-template-rows: repeat(10, auto);   /* NEW: room for extra elements since it snaps for some reason */
+.auth {
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  align-content: center;
-  column-gap: 96px;
+  gap: 40px 96px;
   padding: 48px 24px;
 }
 
-body:has(.login) > * { grid-column: 1; }
-
-/* "Welcome to D&D: VISIONARY" */
-body:has(.login) #welcome {
-  margin: 0 0 20px;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 40px;
-  color: var(--yellow);
-  text-shadow: 0 2px 4px rgba(20, 10, 40, 0.5);
-}
-
-/* "Enter your info..." and "Or sign up today!" */
-body:has(.login) h3 {
-  margin: 0 0 10px;
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 26px;
-  text-shadow: 0 2px 3px rgba(20, 10, 40, 0.4);
-}
-
-/* The two rounded boxes */
-.login,
-.register {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 28px;
-  padding: 18px 22px;
+/* The form box */
+.auth-card {
+  flex: 0 1 460px;
   background: var(--panel);
   border: 2px solid var(--panel-edge);
   border-radius: 22px;
   box-shadow: var(--shadow);
+  padding: 32px 36px 28px;
 }
 
-/* The inputs */
-.login input,
-.register input {
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 8px;
-  border: 1px solid var(--panel-edge);
-  background: linear-gradient(var(--color-1), #A996D1);
-  color: var(--dark);
+.auth-card .logo {
+  font-size: 32px;
+  margin-bottom: 36px;   /* room for the reflection */
+}
+
+.auth-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 28px;
+  text-shadow: 0 2px 3px rgba(20, 10, 40, 0.4);
+}
+
+.auth-subtitle {
+  margin: 4px 0 24px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Label + input pairs */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
   font-family: var(--font-button);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.auth-form .input { width: 100%; }
+
+.hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Error text, hidden when empty */
+.form-message {
+  margin: 0;
+  font-family: var(--font-button);
+  font-size: 15px;
+  color: var(--yellow);
+}
+
+.form-message:empty { display: none; }
+
+.auth-submit {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 6px;
+  font-size: 20px;
+}
+
+/* "New here? Create an account" */
+.auth-switch {
+  margin: 22px 0 0;
+  text-align: center;
+  color: var(--muted);
   font-size: 16px;
 }
 
-.login input::placeholder,
-.register input::placeholder {
-  color: var(--dark);
-  opacity: 0.75;
-}
-
-.login input:focus,
-.register input:focus {
-  outline: 3px solid var(--yellow);
-  outline-offset: 2px;
-}
-
-/* Right column*/
-body:has(.login) .button {
-  grid-column: 2;
-  grid-row: 1 / -1;
-  align-self: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 32px;
+.auth-switch a {
+  color: var(--yellow);
+  font-weight: 500;
 }
 
 /* The d20 */
-body:has(.login) .button::before {
-  content: "";
-  width: 280px;
-  height: 280px;
-  background: url("../images/d20-dice.png") center / contain no-repeat;
+.auth-art img {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgba(20, 10, 40, 0.5));
 }
-
-body:has(.login) .button button {
-  width: 260px;
-  min-height: 76px;
-  border: none;
-  border-radius: 14px;
-  background: var(--yellow);
-  color: var(--dark);
-  box-shadow: 0 4px 8px rgba(20, 10, 40, 0.45);
-  font-family: var(--font-button);
-  font-weight: 500;
-  font-size: 28px;
-  cursor: pointer;
-}
-
-body:has(.login) .button button:hover { background: #FFFBC2; }
 
 /* --------------- PAGE: BATTLEMAP --------------- */
+
+#battlemap {
+    position: relative;
+    height: 500px;
+    background: var(--panel-edge) center / contain no-repeat;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+#grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, #ffffff40 1px, transparent 1px),
+        linear-gradient(to bottom, #ffffff40 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+#battlemap .token {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background: var(--yellow);
+    color: var(--dark);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    cursor: grab;
+    touch-action: none;
+}
+
+#actionLog {
+    height: 120px;
+    overflow-y: auto;
+}
+
 /* --------------- PAGE: CAMPAIGN-CHARACTERS --------------- */
 /* --------------- PAGE: CAMPAIGN --------------- */
 
@@ -784,6 +822,73 @@ span.db-tile { cursor: default; }
 }
 
 /* --------------- PAGE: DICE --------------- */
+
+.dice-layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 60px;
+    padding: 40px;
+}
+
+.dice-display {
+    text-align: center;
+    width: 300px;
+}
+
+.dice-display img {
+    width: 220px;
+}
+
+.dice-menu {
+    background: var(--panel);
+    border-radius: 20px;
+    padding: 25px;
+    width: 350px;
+    box-shadow: var(--shadow);
+}
+
+.dice-count {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dice-types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.dice-menu button {
+    background: var(--pill);
+    color: var(--dark);
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+}
+
+.dice-menu button:hover {
+    background: white;
+}
+
+.dice-menu button.selected {
+    background: var(--yellow);
+}
+
+.dice-menu #rollButton {
+    background: var(--yellow);
+    width: 100%;
+    margin-top: 20px;
+}
+
+.dice-display #result {
+    color: var(--yellow);
+    font-size: 40px;
+}
+
 /* --------------- PAGE: INITIATIVE --------------- */
 
 
