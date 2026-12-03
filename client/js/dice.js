@@ -1,6 +1,16 @@
 let diceCount = 1;
 let diceSides = 20;
 
+// Receive live dice updates
+socket.onmessage = function(event) {
+    const data = JSON.parse(event.data);
+
+    if (data.type === "dice") {
+        document.getElementById("result").textContent = data.total;
+        document.getElementById("rollDetails").textContent = data.details;
+    }
+};
+
 // Change the number of dice
 function changeCount(amount) {
     diceCount = diceCount + amount;
@@ -45,4 +55,11 @@ function rollDice() {
 
     document.getElementById("rollDetails").textContent =
         diceCount + "d" + diceSides + " | Rolls: " + rolls.join(", ");
+
+        // Send live dice update
+    sendUpdate({
+        type: "dice",
+        total: total,
+        details: document.getElementById("rollDetails").textContent
+    });
 }
