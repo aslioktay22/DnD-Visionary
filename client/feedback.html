@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback · D&amp;D: Visionary</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-feedback">
+
+  <header class="site-header">
+    <a href="main.html" class="logo" data-text="D&amp;D: Visionary">
+      D&amp;D: Visionary
+      <svg class="sparkles" viewBox="0 0 34 30" aria-hidden="true">
+        <path d="M12 0l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"></path>
+        <path d="M27 14l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"></path>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="main.html" class="pill">Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="feedback">
+    <section class="card feedback-card">
+
+      <h1 class="card-title">Send Feedback</h1>
+      <p>Found a bug or have an idea? Tell us! Every message is read by the team.</p>
+
+      <form class="feedback-form" id="feedback-form">
+
+        <div class="field">
+          <label for="fb-type">Type of feedback</label>
+          <select class="input" id="fb-type" required>
+            <option value="">Choose one…</option>
+            <option>Bug / problem</option>
+            <option>Suggestion</option>
+            <option>Something I liked</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fb-area">Part of the site</label>
+          <select class="input" id="fb-area" required>
+            <option value="">Choose one…</option>
+            <option>Login</option>
+            <option>Dashboard</option>
+            <option>Characters</option>
+            <option>Campaign</option>
+            <option>Battle Map</option>
+            <option>Dice</option>
+            <option>Database</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fb-message">Your message</label>
+          <textarea class="input" id="fb-message" rows="6" required
+                    placeholder="What happened, or what would you like to see?"></textarea>
+        </div>
+
+        <fieldset class="field rating">
+          <legend>How's your experience so far? <span class="optional">(optional)</span></legend>
+          <div class="rating-options">
+            <input type="radio" name="rating" id="rate-1" value="1"><label for="rate-1">1</label>
+            <input type="radio" name="rating" id="rate-2" value="2"><label for="rate-2">2</label>
+            <input type="radio" name="rating" id="rate-3" value="3"><label for="rate-3">3</label>
+            <input type="radio" name="rating" id="rate-4" value="4"><label for="rate-4">4</label>
+            <input type="radio" name="rating" id="rate-5" value="5"><label for="rate-5">5</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="fb-email">Email <span class="optional">(optional, if you'd like a reply)</span></label>
+          <input class="input" type="email" id="fb-email" autocomplete="email">
+        </div>
+
+        <p class="form-message" id="feedback-message" role="alert"></p>
+
+        <button type="submit" class="btn btn-yellow">Send Feedback</button>
+      </form>
+
+      <!-- Shown after sending -->
+      <div class="feedback-thanks" id="feedback-thanks" hidden>
+        <h2 class="card-title">Thank you, adventurer!</h2>
+        <p>Your feedback was sent to the team.</p>
+        <a href="main.html" class="btn btn-yellow">Back to Dashboard</a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>D&amp;D: Visionary · <a href="feedback.html">Send feedback</a></p>
+  </footer>
+
+  <script src="js/feedback.js"></script>
+</body>
+</html>
