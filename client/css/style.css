@@ -421,141 +421,278 @@ a:hover { color: var(--color-1); }
   filter: drop-shadow(0 8px 16px rgba(20, 10, 40, 0.5));
 }
 
-/* --------------- PAGE: BATTLEMAP --------------- */
-
-#battlemap {
-    position: relative;
-    height: 500px;
-    background: var(--panel-edge) center / contain no-repeat;
-    overflow: hidden;
-    margin-bottom: 15px;
-}
-
-#grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(to right, #ffffff40 1px, transparent 1px),
-        linear-gradient(to bottom, #ffffff40 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-}
-
-#battlemap .token {
-    position: absolute;
-    width: 35px;
-    height: 35px;
-    background: var(--yellow);
-    color: var(--dark);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    cursor: grab;
-    touch-action: none;
-}
-
-#actionLog {
-    height: 120px;
-    overflow-y: auto;
-}
-
-/* --------------- PAGE: CAMPAIGN-CHARACTERS --------------- */
-
-
-/* --------------- PAGE: CAMPAIGNS (My Campaigns) --------------- */
-.campaigns {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 40px 24px 56px;
-}
-
-.new-campaign {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 16px;
-}
-
-.new-campaign .field { flex: 1 1 320px; }
-.new-campaign .input { width: 100%; }
-
-#new-campaign-message { margin-top: 10px; }
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 32px;
-  padding-top: 32px;
-}
-
-.campaign-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.campaign-card .card-title {
-  margin: 0;
-  overflow-wrap: anywhere;   /* long names wrap instead of overflowing */
-}
-
-.role-badge {
-  align-self: flex-start;
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: var(--panel-edge);
-  font-family: var(--font-button);
-  font-size: 13px;
-  letter-spacing: 0.04em;
-}
-
-.role-dm {
-  background: var(--yellow);
-  color: var(--dark);
-}
-
-.campaign-code {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-button);
-  font-size: 15px;
-}
-
-.campaign-code strong {
-  color: var(--yellow);
-  font-size: 17px;
-  letter-spacing: 0.08em;
-}
-
-.copy-btn {
-  min-height: 36px;
-  padding: 0 12px;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.campaign-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: auto;     /* buttons line up at the bottom of every card */
-  padding-top: 8px;
-}
-
-.campaign-actions .btn-yellow { flex: 1; }
-
-.empty-state {
-  padding: 48px 0;
-  text-align: center;
-  color: var(--muted);
-  font-size: 18px;
-}
 
 /* --------------- PAGE: CHARACTER-BUILDER --------------- */
 /* --------------- PAGE: CHARACTER-EDITOR --------------- */
 /* --------------- PAGE: CHARACTER-SHEET --------------- */
 /* --------------- PAGE: CHARACTER --------------- */
+
+/* --------------- PAGE: BATTLEMAP --------------- */
+
+.battlemap-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: calc(100% - 48px);
+  max-width: 1300px;
+  margin: 24px auto;
+}
+
+/* Inside the campaign viewer: fill the frame, no card edges */
+.in-viewer .battlemap-page {
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Toolbar */
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.token-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.token-form .input { width: 220px; }
+
+.token-colors {
+  display: flex;
+  gap: 8px;
+}
+
+.token-colors input {
+  position: absolute;
+  opacity: 0;
+}
+
+.token-colors label {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--panel-edge);
+  box-shadow: 0 2px 4px rgba(20, 10, 40, 0.35);
+  cursor: pointer;
+}
+
+.token-colors input:checked + label {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.token-colors input:focus-visible + label {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.map-actions .btn {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+/* Only the map scrolls */
+.map-scroll {
+  flex: 1;
+  min-height: 0;
+  max-height: 70vh;
+  overflow: auto;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.in-viewer .map-scroll { max-height: none; }
+
+/* The board: fixed size, so tokens never get cut off */
+#battlemap {
+  position: relative;
+  width: 1200px;
+  height: 720px;
+  background: var(--panel-edge) center / contain no-repeat;
+  overflow: hidden;
+}
+
+#grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, #ffffff40 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff40 1px, transparent 1px);
+  background-size: 40px 40px;      /* must match CELL in battlemap.js */
+  pointer-events: none;
+}
+
+/* Tokens */
+#battlemap .token {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 35px;                     /* must match TOKEN_SIZE in battlemap.js */
+  height: 35px;
+  border: 2px solid var(--dark);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  color: var(--dark);
+  font-family: var(--font-button);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: left 0.12s, top 0.12s;
+}
+
+#battlemap .token.dragging {
+  z-index: 2;
+  cursor: grabbing;
+  transform: scale(1.1);
+  transition: none;
+}
+
+#battlemap .token:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+#actionLog p { margin: 0 0 4px; }
+
+/* "?" help button */
+.map-help { position: relative; }
+
+.map-help summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--panel-edge);
+  box-shadow: 0 3px 5px rgba(20, 10, 40, 0.4);
+  font-family: var(--font-button);
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+  list-style: none;                 /* hide the default ▶ arrow */
+}
+
+.map-help summary::-webkit-details-marker { display: none; }
+
+.map-help[open] summary {
+  background: var(--yellow);
+  color: var(--dark);
+}
+
+.map-help-box {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 5;
+  width: 260px;
+  padding: 12px 14px;
+  border: 2px solid var(--panel-edge);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  font-size: 15px;
+}
+
+.map-help-box p { margin: 0 0 6px; }
+.map-help-box p:last-child { margin-bottom: 0; }
+
+/* Collapsible Action Log bar */
+.map-log {
+  flex: none;
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.map-log summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.map-log summary::-webkit-details-marker { display: none; }
+
+/* Our own arrow: ▸ closed, ▾ open */
+.map-log summary::before {
+  content: "▸";
+  color: var(--yellow);
+}
+
+.map-log[open] summary::before { content: "▾"; }
+
+.log-title {
+  font-family: var(--font-button);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.log-latest {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;          /* long messages end with "…" */
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.map-log[open] .log-latest { display: none; }
+
+#actionLog {
+  max-height: 120px;
+  overflow-y: auto;
+  padding: 0 14px 10px;
+  font-size: 15px;
+}
+
+#actionLog p { margin: 0 0 4px; }
+
+/* Compact toolbar inside the campaign viewer */
+.in-viewer .battlemap-page {
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.in-viewer .token-form .input {
+  width: 170px;
+  min-height: 40px;
+}
+
+.in-viewer .token-form .btn,
+.in-viewer .map-actions .btn {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.in-viewer .map-help summary {
+  width: 40px;
+  height: 40px;
+}
+
 /* --------------- PAGE: DATABASE --------------- */
 
 .page-database [hidden] { display: none !important; }
@@ -1107,6 +1244,336 @@ span.db-tile { cursor: default; }
 }
 
 .feedback-thanks { text-align: center; }
+
+/* --------------- PAGE: CAMPAIGN VIEWER --------------- */
+
+/* The page fills the screen; panels scroll inside themselves */
+body.page-campaign-viewer {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.page-campaign-viewer .site-header {
+  flex: none;
+  position: relative;
+  z-index: 1;
+}
+
+.viewer {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+}
+
+/* Side panels */
+.viewer-panel {
+  flex: 0 0 260px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--panel);
+  border: 2px solid var(--panel-edge);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  transition: flex-basis 0.2s ease;
+}
+
+.viewer-right { flex-basis: 340px; }
+
+/* Collapsed = thin strip with only the arrow button */
+.viewer-panel.collapsed { flex-basis: 52px; }
+.viewer-panel.collapsed .panel-content { display: none; }
+
+.panel-toggle {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 4px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--yellow);
+  cursor: pointer;
+}
+
+.viewer-right .panel-toggle { align-self: flex-start; }
+.viewer-panel.collapsed .panel-toggle { align-self: center; }
+
+.panel-toggle:hover { background: var(--panel-edge); }
+
+.panel-toggle:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.panel-toggle svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.2s ease;
+}
+
+.viewer-panel.collapsed .panel-toggle svg { transform: rotate(180deg); }
+
+.panel-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0 18px 18px;
+  overflow-y: auto;
+}
+
+.panel-title {
+  margin: 0 0 10px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 22px;
+}
+
+/* Session code */
+.code-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.code-row strong {
+  font-family: var(--font-button);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--yellow);
+}
+
+/* My Character stats */
+.stat-list {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+}
+
+.stat-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--panel-edge);
+}
+
+.stat-list span {
+  font-family: var(--font-button);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.panel-btn {
+  width: 100%;
+  min-height: 40px;
+}
+
+/* Party list */
+.party-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.party-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  font-family: var(--font-button);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.party-list .role-badge { flex: none; font-size: 12px; }
+
+.party-list .party-empty {
+  background: transparent;
+  padding: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Battlemap in the middle */
+.viewer-map {
+  flex: 1;
+  min-width: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.viewer-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Tools drawer */
+.viewer-right .panel-content {
+  gap: 12px;
+  padding: 0 14px 14px;
+}
+
+.tool-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.tool-tab {
+  min-height: 40px;
+  padding: 0 4px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-button);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tool-tab:hover { background: var(--panel-edge); }
+
+.tool-tab[aria-pressed="true"] {
+  background: var(--yellow);
+  color: var(--dark);
+  font-weight: 600;
+}
+
+.tool-tab:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.tool-frame {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: none;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.tool-notes {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.tool-notes label {
+  font-family: var(--font-button);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tool-notes textarea {
+  flex: 1;
+  min-height: 200px;
+  padding: 12px 14px;
+  resize: none;
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+
+/* Smaller header on the viewer page = more room for the map */
+.page-campaign-viewer .site-header { padding: 12px 32px 18px; }
+.page-campaign-viewer .logo { font-size: 32px; }
+.page-campaign-viewer .site-nav .pill { min-height: 38px; font-size: 14px; }
+
+.panel-content { gap: 18px; }
+
+/* ----- Pages shown INSIDE the viewer's frames ----- */
+.in-viewer .site-header,
+.in-viewer .site-footer { display: none; }   /* no second header */
+
+/* Dice fits the narrow drawer */
+.in-viewer .dice-layout { gap: 16px; padding: 16px; }
+.in-viewer .dice-menu,
+.in-viewer .dice-display { width: 100%; }
+
+/* Initiative fits the drawer */
+.in-viewer .initiative-panel { padding: 16px; }
+
+/* ----- Lilac scrollbars (panels, battlemap, framed pages) ----- */
+.panel-content::-webkit-scrollbar,
+.map-scroll::-webkit-scrollbar,
+#actionLog::-webkit-scrollbar,
+html.in-viewer::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;      /* for the sideways scrollbar under the map */
+}
+
+.panel-content::-webkit-scrollbar-track,
+.map-scroll::-webkit-scrollbar-track,
+#actionLog::-webkit-scrollbar-track,
+html.in-viewer::-webkit-scrollbar-track {
+  background: var(--color-1);
+  border-radius: 6px;
+}
+
+.panel-content::-webkit-scrollbar-thumb,
+.map-scroll::-webkit-scrollbar-thumb,
+#actionLog::-webkit-scrollbar-thumb,
+html.in-viewer::-webkit-scrollbar-thumb {
+  background: var(--color-2);
+  border: 2px solid var(--color-1);
+  border-radius: 6px;
+}
+
+/* The little square where the two scrollbars meet */
+.map-scroll::-webkit-scrollbar-corner { background: var(--color-1); }
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  .panel-content,
+  .map-scroll,
+  #actionLog,
+  html.in-viewer { scrollbar-color: var(--color-2) var(--color-1); }
+}
+
+/* Smaller screens: stack everything, map first */
+@media (max-width: 900px) {
+  body.page-campaign-viewer {
+    height: auto;
+    overflow: visible;
+  }
+  .viewer { flex-direction: column; }
+  .viewer-map {
+    order: -1;
+    height: 70vh;
+  }
+  .viewer-panel,
+  .viewer-panel.collapsed { flex-basis: auto; }
+  .tool-frame { flex: none; height: 480px; }
+}
 
 
 /* OTHER DEVICES (smaller screens) */
