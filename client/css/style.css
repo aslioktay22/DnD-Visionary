@@ -458,6 +458,13 @@ a:hover { color: var(--color-1); }
   gap: 12px;
 }
 
+.map-toolbar { position: relative; }   /* the help box lines up with the toolbar */
+
+.map-help-box {
+  right: 0;
+  max-width: 100%;
+}
+
 .token-form {
   display: flex;
   flex-wrap: wrap;
@@ -496,11 +503,8 @@ a:hover { color: var(--color-1); }
   outline-offset: 2px;
 }
 
-.map-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
+.map-actions { flex-wrap: nowrap; }
+.in-viewer .map-actions .btn { padding: 0 12px; }
 
 .map-actions .btn {
   min-height: 44px;
@@ -574,7 +578,7 @@ a:hover { color: var(--color-1); }
 #actionLog p { margin: 0 0 4px; }
 
 /* "?" help button */
-.map-help { position: relative; }
+.map-help { position: static; }
 
 .map-help summary {
   display: flex;
