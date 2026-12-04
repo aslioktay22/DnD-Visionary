@@ -23,26 +23,27 @@
     </header>
     <main>
         <!-- Character Card Container -->
-        <section></section>
-        <div>
+        <section id="character-list" class="character-grid" aria-label="My Characters"></section>
+        
+        <div class = "characters-actions">
             <a href="character-builder.html" class="btn btn-yellow">CREATE A CHARACTER</a>
         </div>
 
     </main>
     <!-- Character Card Template -->
-    <template id="character-card-template"> <!-- Will need to add this -->
-        <article class="card-characters">
-            <div>
-                <img src="" alt="">
-                <div>
-                    <h2></h2>
-                    <p></p>
+    <template id="character-card-template">
+        <article class="card character-card">
+            <div class="character-card-top">
+                <img class="character-avatar" src="" alt="">
+                <div class="character-info">
+                    <h2 class="character-name"></h2>
+                    <p class="character-meta"></p>
                 </div>
             </div>
-            <div>
-                <a href="#">View</a>
-                <a href="#">Edit</a>
-                <button type="button">Delete</button>
+            <div class="character-card-actions">
+                <a href="#" class="pill character-view">View</a>
+                <a href="#" class="pill character-edit">Edit</a>
+                <button type="button" class="pill character-delete">Delete</button>
             </div>
         </article>
     </template>

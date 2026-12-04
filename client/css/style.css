@@ -480,6 +480,90 @@ a:hover { color: var(--color-1); }
 /* --------------- PAGE: CHARACTER-EDITOR --------------- */
 /* --------------- PAGE: CHARACTER-SHEET --------------- */
 /* --------------- PAGE: CHARACTER --------------- */
+.characters-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 32px 64px;
+}
+
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.character-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.character-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.character-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--color-1);
+  border: 1px solid var(--panel-edge);
+  flex-shrink: 0;
+}
+
+.character-info {
+  min-width: 0;
+}
+
+.character-name {
+  margin: 0 0 4px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 26px;
+  color: var(--text);
+}
+
+.character-card .character-meta {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.character-card-actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* The "View", "Edit", and "Delete" buttons on the character cards are more compact than the top nav pill*/
+.character-card-actions .pill {
+  min-height: 34px;
+  padding: 0 18px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.characters-actions {
+  margin-top: 24px;
+}
+
+.characters-empty {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+@media (max-width: 800px) {
+  .characters-page { padding: 24px 16px 48px;}
+  .character-grid { grid-template-columns: 1fr; }
+}
 /* --------------- PAGE: DATABASE --------------- */
 
 .page-database [hidden] { display: none !important; }
