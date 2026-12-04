@@ -19,11 +19,22 @@ codeInput.addEventListener("input", () => {
 
 // Checking the format before sending it
 joinForm.addEventListener("submit", (event) => {
+  event.preventDefault();
   const validCode = /^[A-Z0-9]{3}-[A-Z0-9]{3}-[A-Z0-9]{3}$/;
 
   if (!validCode.test(codeInput.value)) {
-    event.preventDefault(); // stop the form
     codeInput.setCustomValidity("Please enter a 9-character code, like 7KQ-M2K-YB1.");
     codeInput.reportValidity();
+    return;
   }
+
+  const result = joinByCode(codeInput.value);
+  if (result.error) {
+    codeInput.setCustomValidity(result.error);
+    codeInput.reportValidity();
+    return;
+  }
+
+  sessionStorage.setItem("activeCampaign", result.campaign.id);
+  window.location.href = "campaign-viewer.html?id=" + encodeURIComponent(result.campaign.id);
 });

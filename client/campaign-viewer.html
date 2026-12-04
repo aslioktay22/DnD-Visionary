@@ -1,87 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-      <link rel="icon" href="images/Favicon.png">
-      <link rel="stylesheet" href="css/style.css">
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title></title>
-  </head>
-  <body>
-    <!-- <h3 id="session-title">Campaign 1</h3> -->
-    <!-- <h4 id="session-details"></h4> -->
-    <table id="character-info">
-      <thead>
-        <tr>
-          <td>Initiative: 100</td>
-          <td>Description: Unknown</td>
-          <td>HP: 100/100</td>
-          <td>AC: +10</td>
-          <td>Edit</td>
-        </tr>
-      </thead>
-    </table>
-    <div id="battle-map">
-      <!-- slideshow for battlemaps and other pictures -->
-       <a href="battlemap.html" class="btn btn-yellow">Open Battlemap</a>
-    </div>
-    <table id="player-menu">
-      <thead>
-        <tr>
-          <td>Action Log</td>
-          <td>Upload</td>
-          <td>Previous Image</td>
-          <td>Next Image</td>
-          <td>Tokens</td>
-          <td>Character Sheet</td>
-          <td>Notes</td>
-          <td>Help</td>
-        </tr>
-      </thead>
-    </table>
-    <style>
-      #character-info {
-        width: 100%;
-        border-collapse: collapse;
-      }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campaign · D&amp;D: Visionary</title>
+  <link rel="icon" href="images/Favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-campaign-viewer">
 
-      #character-info td {
-        border: 1px solid #ddd;
-        padding: 8px;
-      }
+  <header class="site-header">
+    <a href="campaign.html" class="logo" id="campaign-logo" data-text="Campaign">
+      <span id="campaign-name">Campaign</span>
+      <svg class="sparkles" viewBox="0 0 34 30" aria-hidden="true">
+        <path d="M12 0l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"></path>
+        <path d="M27 14l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"></path>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="campaign.html" class="pill">My Campaigns</a>
+      <a href="database.html" class="pill">D&amp;Database</a>
+      <a href="main.html" class="pill">Dashboard</a>
+      <a href="index.html" class="pill">Logout</a>
+    </nav>
+  </header>
 
-      #player-menu {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 550px;
-      }
+  <main class="viewer">
 
-      #player-menu td {
-        border: 1px solid #ddd;
-        padding: 8px;
-        text-align: center;
-      }
-    </style>
+    <!-- LEFT: Party panel -->
+    <aside class="viewer-panel viewer-left" id="party-panel" aria-label="Party">
+      <button class="panel-toggle" id="party-toggle" type="button"
+              aria-expanded="true" aria-controls="party-content">
+        <span class="visually-hidden">Hide Party</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+      </button>
 
-<script>
-  // Your saved data (could also come from localStorage or a JSON file)
-  const savedSessions = {
-    session_1: { title: "Campaign 1", details: "Progress: 80% complete." },
-    session_2: { title: "Campaign 2",  details: "Progress: 25% complete." },
-    session_3: { title: "Campaign 3", details: "Status: Just started." }
-  };
+      <div class="panel-content" id="party-content">
 
-  // Retrieve the ID saved by the button click
-  const activeId = sessionStorage.getItem('activeCampaign') || 'session_1';
-  const currentData = savedSessions[activeId];
+        <!-- Only shown to the DM -->
+        <section class="panel-section" id="session-code-info" hidden>
+          <h2 class="panel-title">Session Code</h2>
+          <div class="code-row">
+            <strong id="session-code-text"></strong>
+            <button class="pill copy-btn" id="copy-code" type="button">Copy</button>
+          </div>
+          <p class="hint">Share this with your players.</p>
+        </section>
 
-  // Populate the shared HTML
-  document.getElementById('session-title').textContent = currentData.title;
-  document.getElementById('session-details').textContent = currentData.details;
-</script>
+        <section class="panel-section">
+        <h2 class="panel-title">My Character</h2>
 
-  </body>
+        <!-- Viewing -->
+        <div id="character-view">
+            <p class="character-name" id="char-name-view">No character yet</p>
+            <ul class="stat-list">
+            <li><span>Initiative</span> <strong id="char-init-view">0</strong></li>
+            <li><span>HP</span> <strong id="char-hp-view">10/10</strong></li>
+            <li><span>AC</span> <strong id="char-ac-view">10</strong></li>
+            <li><span>Notes</span> <strong id="char-desc-view">—</strong></li>
+            </ul>
+            <button class="btn btn-dark panel-btn" id="char-edit" type="button">Edit</button>
+        </div>
+
+        <!-- Editing -->
+        <form class="character-form" id="character-form" hidden>
+            <div class="field">
+            <label for="char-name">Name</label>
+            <input class="input" id="char-name" maxlength="30" placeholder="e.g. Thalia">
+            </div>
+
+            <div class="form-pair">
+            <div class="field">
+                <label for="char-init">Initiative</label>
+                <input class="input" id="char-init" type="number">
+            </div>
+            <div class="field">
+                <label for="char-ac">AC</label>
+                <input class="input" id="char-ac" type="number" min="0">
+            </div>
+            </div>
+
+            <div class="form-pair">
+            <div class="field">
+                <label for="char-hp">HP</label>
+                <input class="input" id="char-hp" type="number" min="0">
+            </div>
+            <div class="field">
+                <label for="char-hp-max">Max HP</label>
+                <input class="input" id="char-hp-max" type="number" min="1">
+            </div>
+            </div>
+
+            <div class="field">
+            <label for="char-desc">Notes</label>
+            <textarea class="input" id="char-desc" rows="3" maxlength="200"
+                        placeholder="Class, race, anything to remember"></textarea>
+            </div>
+
+            <div class="form-actions">
+            <button class="btn btn-yellow" type="submit">Save</button>
+            <button class="btn btn-dark" type="button" id="char-cancel">Cancel</button>
+            </div>
+        </form>
+        </section>
+
+        <section class="panel-section">
+          <h2 class="panel-title">Party</h2>
+          <ul class="party-list" id="party-list"></ul>
+        </section>
+
+      </div>
+    </aside>
+
+    <!-- CENTER: Battlemap -->
+    <section class="viewer-map" aria-label="Battlemap">
+      <iframe src="battlemap.html" title="Battlemap"></iframe>
+    </section>
+
+    <!-- RIGHT: Tools drawer -->
+    <aside class="viewer-panel viewer-right" id="tool-panel" aria-label="Tools">
+      <button class="panel-toggle" id="tool-toggle" type="button"
+              aria-expanded="true" aria-controls="tool-content">
+        <span class="visually-hidden">Hide Tools</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"></path>
+        </svg>
+      </button>
+
+      <div class="panel-content" id="tool-content">
+        <div class="tool-tabs">
+          <button class="tool-tab" type="button" data-tool="tokens" aria-pressed="true">Tokens</button>
+          <button class="tool-tab" type="button" data-tool="dice" aria-pressed="false">Dice</button>
+          <button class="tool-tab" type="button" data-tool="initiative" aria-pressed="false">Initiative</button>
+          <button class="tool-tab" type="button" data-tool="notes" aria-pressed="false">Notes</button>
+        </div>
+
+        <!-- Each tool has its own frame, so switching tabs doesn't reset it -->
+        <iframe class="tool-frame" data-tool="tokens" data-src="campaign-characters.html" title="Tokens"></iframe>
+        <iframe class="tool-frame" data-tool="dice" data-src="dice-cropped.html" title="Dice Roller" hidden></iframe>
+        <iframe class="tool-frame" data-tool="initiative" data-src="initiative-cropped.html" title="Initiative" hidden></iframe>
+
+        <div class="tool-notes" data-tool="notes" hidden>
+          <label for="notes-text">My notes for this campaign</label>
+          <textarea class="input" id="notes-text"
+                    placeholder="NPC names, clues, loot, plans…"></textarea>
+          <p class="hint" id="notes-status">Saved automatically.</p>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <script src="js/campaign-data.js"></script>
+  <script src="js/campaign-viewer.js"></script>
+</body>
 </html>
-
-
-

@@ -1,37 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" href="images/Favicon.png">
-    <link rel="stylesheet" href="css/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Battlemap · D&amp;D: Visionary</title>
+    <link rel="icon" href="images/Favicon.png">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="page-battlemap">
+
     <header class="site-header">
-        <span class="logo" data-text="Battlemap">Battlemap</span>
-        <nav class="site-nav">
-            <a href="campaign.html" class="pill">Campaigns</a>
-            <a href="dice.html" class="pill">Dice</a>
-            <a href="initiative.html" class="pill">Initiative</a>
+        <a href="main.html" class="logo" data-text="Battlemap">
+            Battlemap
+            <svg class="sparkles" viewBox="0 0 34 30" aria-hidden="true">
+                <path d="M12 0l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"></path>
+                <path d="M27 14l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"></path>
+            </svg>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="main.html" class="pill">Dashboard</a>
+            <a href="database.html" class="pill">D&amp;Database</a>
+            <a href="dice.html" class="pill">The Dice</a>
+            <a href="index.html" class="pill">Logout</a>
         </nav>
     </header>
 
-    <main class="card">
-        <div id="battlemap">
-            <div id="grid"></div>
+    <main class="card battlemap-page">
+
+        <!-- Toolbar -->
+        <div class="map-toolbar">
+            <form class="token-form" id="tokenForm">
+                <label class="visually-hidden" for="tokenName">Token name</label>
+                <input class="input" id="tokenName" placeholder="Token name here" maxlength="24">
+
+                <div class="token-colors" role="radiogroup" aria-label="Token color">
+                    <input type="radio" name="tokenColor" id="color-yellow" value="#FEF78D" checked>
+                    <label for="color-yellow" style="background:#FEF78D"><span class="visually-hidden">Yellow</span></label>
+
+                    <input type="radio" name="tokenColor" id="color-blue" value="#8CC1F5">
+                    <label for="color-blue" style="background:#8CC1F5"><span class="visually-hidden">Blue</span></label>
+
+                    <input type="radio" name="tokenColor" id="color-lilac" value="#D4C9EF">
+                    <label for="color-lilac" style="background:#D4C9EF"><span class="visually-hidden">Lilac</span></label>
+
+                    <input type="radio" name="tokenColor" id="color-red" value="#F0938A">
+                    <label for="color-red" style="background:#F0938A"><span class="visually-hidden">Red (enemies)</span></label>
+
+                    <input type="radio" name="tokenColor" id="color-white" value="#FFFFFF">
+                    <label for="color-white" style="background:#FFFFFF"><span class="visually-hidden">White</span></label>
+                </div>
+
+                <button class="btn btn-yellow" type="submit">Add Token</button>
+            </form>
+
+            <div class="map-actions">
+                <button class="btn btn-dark" type="button" id="uploadButton">Upload Map</button>
+                <button class="btn btn-dark" type="button" id="gridButton" aria-pressed="true">Grid: On</button>
+                <button class="btn btn-dark" type="button" id="clearButton">Clear Tokens</button>
+            </div>
+
+            <details class="map-help">
+                <summary aria-label="How to use the battlemap">?</summary>
+                <div class="map-help-box">
+                    <p><strong>Move:</strong> drag a token.</p>
+                    <p><strong>Remove:</strong> double-click a token.</p>
+                    <p><strong>Keyboard:</strong> Tab to a token, then arrow keys move it and Delete removes it.</p>
+                </div>
+            </details>
+
+            <input type="file" id="mapUpload" accept="image/*" hidden>
         </div>
 
-        <input type="file" id="mapUpload" accept="image/*" hidden>
+        <!-- Only this part scrolls -->
+        <div class="map-scroll">
+            <div id="battlemap">
+                <div id="grid"></div>
+            </div>
+        </div>
 
-        <button class="btn btn-yellow" id="uploadButton">Upload Map</button>
-        <button class="btn btn-yellow" id="tokenButton">Add Token</button>
-        <button class="btn btn-yellow" id="gridButton">Toggle Grid</button>
-        <button class="btn btn-yellow" id="clearButton">Clear Tokens</button>
-
-        <h2>Action Log</h2>
-        <div id="actionLog">Battlemap ready.</div>
-    </main>
+        <details class="map-log">
+            <summary>
+                <span class="log-title">Action Log</span>
+                <span class="log-latest" id="logLatest">Battlemap ready.</span>
+            </summary>
+            <div id="actionLog" aria-live="polite"></div>
+        </details>
 
     <script src="js/battlemap.js"></script>
 </body>

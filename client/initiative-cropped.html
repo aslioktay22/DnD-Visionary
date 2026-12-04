@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="images/Favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initiative · D&amp;D: Visionary</title>
+</head>
+<body>
+
+    <main class="card initiative-panel">
+        <input class="input" id="characterName" placeholder="Character Name">
+        <input class="input" id="initiativeScore" type="number" placeholder="Initiative">
+
+        <button class="btn btn-yellow" onclick="addCharacter()">Add Character</button>
+
+        <h3 id="currentTurn">Current Turn: None</h3>
+        <h3 id="roundNumber">Round: 1</h3>
+
+        <ol id="initiativeList"></ol>
+
+        <button class="btn btn-yellow" onclick="nextTurn()">Next Turn</button>
+        <button class="btn btn-yellow" onclick="resetInitiative()">Reset</button>
+    </main>
+
+    <script src="js/initiative.js"></script>
+</body>
+</html>
