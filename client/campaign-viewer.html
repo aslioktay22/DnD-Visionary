@@ -5,19 +5,21 @@
       <link rel="stylesheet" href="css/style.css">
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title></title>
+      <title>Campaign · D&amp;D: Visionary</title> <!-- CHANGED -->
   </head>
-  <body>
+  <body class="page-campaign-viewer"> <!-- CHANGED: added class -->
 
     <header class="site-header">
-    <a href="main.html" class="logo" data-text="D&amp;D: Visionary">
-      My Campaigns
+    <!-- CHANGED: links back to the campaign list; JS fills in the name -->
+    <a href="campaign.html" class="logo" id="campaign-logo" data-text="Campaign">
+      <span id="campaign-name">Campaign</span>
       <svg class="sparkles" viewBox="0 0 34 30" aria-hidden="true">
         <path d="M12 0l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"></path>
         <path d="M27 14l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"></path>
       </svg>
     </a>
     <nav class="site-nav" aria-label="Main">
+      <a href="campaign.html" class="pill">My Campaigns</a>
       <a href="database.html" class="pill">D&amp;Database</a>
       <a href="main.html" class="pill">Dashboard</a>
       <a href="index.html" class="pill">Logout</a>
@@ -43,6 +45,10 @@
         <!-- RIGHT -->
         <div class="tools">
             <h2>Tools</h2>
+            <!-- NEW: session code, only shown to the DM -->
+            <p class="session-code" id="session-code-info" hidden>
+              Session code: <strong id="session-code-text"></strong>
+            </p>
             <p><a href="campaign-characters.html" target="sidebar-frame">Tokens</a></p>
             <p><a href="dice-cropped.html" target="sidebar-frame">Dice Roller</a></p>
             <p><a href="initiative-cropped.html" target="sidebar-frame">Initiative</a></p>
@@ -54,7 +60,12 @@
         </div>
     </div>
 
-  <style>
+      <script src="js/campaign-data.js"></script>
+  <script src="js/campaign-viewer.js"></script>
+  </body>
+</html>
+
+    <style>
     .layout {
         display: grid;
         grid-template-columns: 220px minmax(0, 1fr) 260px;
@@ -109,20 +120,4 @@
         border-radius: 10px;
         overflow: hidden;
     }
-
-    .tools-view iframe {
-        width: 100%;
-        height: 100%;
-        border: none;
-    }
-
-    .character-info button {
-        padding: 8px 15px;
-        cursor: pointer;
-    }
-  </style>
-  </body>
-</html>
-
-
-
+    </style>

@@ -460,21 +460,97 @@ a:hover { color: var(--color-1); }
 }
 
 /* --------------- PAGE: CAMPAIGN-CHARACTERS --------------- */
-/* --------------- PAGE: CAMPAIGN --------------- */
+
+
+/* --------------- PAGE: CAMPAIGNS (My Campaigns) --------------- */
+.campaigns {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 56px;
+}
+
+.new-campaign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.new-campaign .field { flex: 1 1 320px; }
+.new-campaign .input { width: 100%; }
+
+#new-campaign-message { margin-top: 10px; }
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 32px;
-  padding: 32px 24px;
+  padding-top: 32px;
 }
 
-#active-count {
-  font-weight: 600;
+.campaign-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.campaign-card .card-title {
+  margin: 0;
+  overflow-wrap: anywhere;   /* long names wrap instead of overflowing */
+}
+
+.role-badge {
+  align-self: flex-start;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--panel-edge);
+  font-family: var(--font-button);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.role-dm {
+  background: var(--yellow);
+  color: var(--dark);
+}
+
+.campaign-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-button);
+  font-size: 15px;
+}
+
+.campaign-code strong {
   color: var(--yellow);
+  font-size: 17px;
+  letter-spacing: 0.08em;
 }
 
+.copy-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
 
+.campaign-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;     /* buttons line up at the bottom of every card */
+  padding-top: 8px;
+}
+
+.campaign-actions .btn-yellow { flex: 1; }
+
+.empty-state {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 18px;
+}
 
 /* --------------- PAGE: CHARACTER-BUILDER --------------- */
 /* --------------- PAGE: CHARACTER-EDITOR --------------- */
@@ -1048,13 +1124,4 @@ span.db-tile { cursor: default; }
     grid-template-columns: 1fr;
     padding: 32px 16px;
   }
-  body:has(.login) .button {
-    grid-column: 1;
-    grid-row: auto;
-  }
-  body:has(.login) .button::before {
-    width: 160px;
-    height: 160px;
-  }
-  body:has(.login) #welcome { font-size: 30px; }
 }

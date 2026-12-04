@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" href="images/Favicon.png">
-    <link rel="stylesheet" href="css/style.css">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campaign Home · D&amp;D: Visionary</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Campaigns · D&amp;D: Visionary</title>
+  <link rel="icon" href="images/Favicon.png">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="page-campaigns">
+
   <header class="site-header">
-    <a href="main.html" class="logo" data-text="D&amp;D: Visionary">
+    <a href="main.html" class="logo" data-text="My Campaigns">
       My Campaigns
       <svg class="sparkles" viewBox="0 0 34 30" aria-hidden="true">
         <path d="M12 0l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"></path>
@@ -18,37 +19,40 @@
     </a>
 
     <nav class="site-nav" aria-label="Main">
+      <a href="main.html" class="pill">Dashboard</a>
       <a href="database.html" class="pill">D&amp;Database</a>
       <a href="dice.html" class="pill">The Dice</a>
       <a href="index.html" class="pill">Logout</a>
     </nav>
   </header>
 
-    <div class="card-grid">
-  <article class="card">
-    <div class="card-content">
-      <h3>Campaign 1</h3>
-      <div id="active-count">Active <span id="active-count">0</span> Member(s)</div>
-      <button class="session-btn" data-session-id="campaign-1">Enter</button>
-    </div>
-  </article>
+  <main class="campaigns">
 
-  <article class="card">
-    <div class="card-content">
-      <h3>Campaign 2</h3>
-      <div>Active <span id="active-count">0</span> Member(s)</div>
-      <button class="session-btn" data-session-id="campaign-2">Enter</button>
-    </div>
-  </article>
+    <!-- Create a campaign -->
+    <form class="new-campaign" id="new-campaign-form">
+      <div class="field">
+        <label for="campaign-name">Start a new campaign</label>
+        <input class="input" type="text" id="campaign-name"
+               placeholder="e.g. The Sunken Crown" maxlength="40" required>
+      </div>
+      <button type="submit" class="btn btn-yellow">Create Campaign</button>
+    </form>
+    <p class="form-message" id="new-campaign-message" role="status"></p>
 
-  <article class="card">
-    <div class="card-content">
-      <h3>Campaign 3</h3>
-      <div>Active <span id="active-count">0</span> Member(s)</div>
-      <button class="session-btn" data-session-id="campaign-3">Enter</button>
-    </div>
-  </article>
-</div>
-<script src="js/campaign.js"></script>
+    <!-- Campaign cards are added here by JavaScript -->
+    <div class="card-grid" id="campaign-list"></div>
+
+    <p class="empty-state" id="campaign-empty" hidden>
+      No campaigns yet. Create one above, or join a friend's with a code from the Dashboard!
+    </p>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>D&amp;D: Visionary · <a href="feedback.html">Send feedback</a></p>
+  </footer>
+
+  <script src="js/campaign-data.js"></script>
+  <script src="js/campaign.js"></script>
 </body>
 </html>
