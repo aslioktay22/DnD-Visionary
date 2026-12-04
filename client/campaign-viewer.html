@@ -8,183 +8,119 @@
       <title></title>
   </head>
   <body>
-    <!-- <h3 id="session-title">Campaign 1</h3> -->
-    <!-- <h4 id="session-details"></h4> -->
-    <table id="character-info">
-      <thead>
-        <tr>
-          <td>Initiative: 100</td>
-          <td>Description: Unknown</td>
-          <td>HP: 100/100</td>
-          <td>AC: +10</td>
-          <td>Edit</td>
-        </tr>
-      </thead>
-    </table>
-    <div id="battle-map">
-      <!-- main screen and sidebar -->
-       <iframe name="frame" src="dice.html" width="100%" height="500" style="border:none;"></iframe>
+
+    <header class="site-header">
+    <a href="main.html" class="logo" data-text="D&amp;D: Visionary">
+      My Campaigns
+      <svg class="sparkles" viewBox="0 0 34 30" aria-hidden="true">
+        <path d="M12 0l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"></path>
+        <path d="M27 14l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"></path>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="database.html" class="pill">D&amp;Database</a>
+      <a href="main.html" class="pill">Dashboard</a>
+      <a href="index.html" class="pill">Logout</a>
+    </nav>
+    </header>
+
+    <div class="layout">
+        <!-- LEFT -->
+        <div class="character-info">
+            <h2>My Character</h2>
+            <p>Initiative: 100</p>
+            <p>Description: Unknown</p>
+            <p>HP: 100/100</p>
+            <p>AC: +10</p>
+            <button>Edit</button>
+        </div>
+
+        <!-- CENTER -->
+        <div class="battlemap">
+            <iframe name="frame" src="battlemap.html"></iframe>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="tools">
+            <h2>Tools</h2>
+            <p><a href="campaign-characters.html" target="sidebar-frame">Tokens</a></p>
+            <p><a href="dice-cropped.html" target="sidebar-frame">Dice Roller</a></p>
+            <p><a href="initiative-cropped.html" target="sidebar-frame">Initiative</a></p>
+        </div>
+
+        <!-- RIGHT DISPLAY -->
+        <div class="tools-view" id="iframe-crop">
+            <iframe name="sidebar-frame" src="campaign-characters.html"></iframe>
+        </div>
     </div>
 
-
-
-
-
   <style>
-    * {
-      box-sizing: border-box;
+    .layout {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr) 260px;
+        grid-template-rows: 180px 1fr;
+        grid-template-areas:
+            "character battlemap tools"
+            "character battlemap tools-view";
+        gap: 12px;
+        width: 100%;
+        height: 100vh;
+        padding: 12px;
+        box-sizing: border-box;
     }
 
-    body {
-      margin: 0;
-      font-family: system-ui, sans-serif;
-      overflow-x: hidden;
+    .character-info {
+        grid-area: character;
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
     }
 
-    .main-content {
-      padding: 24px;
-      margin-right: 260px;
-      transition: margin-right 0.3s ease;
+    .battlemap {
+        grid-area: battlemap;
+        border-radius: 10px;
+        overflow: hidden;
     }
 
-    body.sidebar-closed .main-content {
-      margin-right: 0;
+    .battlemap iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
     }
 
-    .toggle-btn {
-      padding: 8px 14px;
-      font-size: 15px;
-      cursor: pointer;
+    .tools {
+        grid-area: tools;
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
     }
 
-    .sidebar {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 260px;
-      height: 100vh;
-      background: #1e293b;
-      color: #f8fafc;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transform: translateX(0);
-      transition: transform 0.3s ease;
-      z-index: 1000;
+    .tools a {
+        color: white;
+        text-decoration: none;
     }
 
-    .sidebar.closed {
-      transform: translateX(100%);
+    .tools a:hover {
+        color: #a78bfa;
     }
 
-    .sidebar a {
-      color: inherit;
-      text-decoration: none;
-      padding: 10px 12px;
-      border-radius: 6px;
+    .tools-view {
+        grid-area: tools-view;
+        border-radius: 10px;
+        overflow: hidden;
     }
 
-    .sidebar a:hover {
-      background: #334155;
+    .tools-view iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .character-info button {
+        padding: 8px 15px;
+        cursor: pointer;
     }
   </style>
-
-  <main class="main-content">
-    <button id="toggleSidebar" class="toggle-btn" aria-expanded="true" aria-controls="rightSidebar">
-      Toggle Sidebar
-    </button>
-    <h1>Main Content</h1>
-    <p>Click the button to slide the right sidebar in and out.</p>
-  </main>
-
-  <aside id="rightSidebar" class="sidebar" aria-label="Right Sidebar">
-    <h2>Menu</h2>
-    <a href="#overview">Overview</a>
-    <a href="#reports">Reports</a>
-    <a href="#settings">Settings</a>
-  </aside>
-
-  <script>
-    const toggleBtn = document.getElementById("toggleSidebar");
-    const sidebar = document.getElementById("rightSidebar");
-
-    toggleBtn.addEventListener("click", () => {
-      const isClosed = sidebar.classList.toggle("closed");
-      document.body.classList.toggle("sidebar-closed", isClosed);
-      toggleBtn.setAttribute("aria-expanded", String(!isClosed));
-    });
-  </script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <table id="player-menu">
-      <thead>
-        <tr>
-          <a>Action Log</a>
-          <a href="battlemap.html" target="frame">Battle Map</a>
-          <a>Tokens</a>
-          <a href="dice.html" target="frame">Dice Roller</a>
-          <a>Inventory</a>
-          <a>Notes</a>
-          <a>Help</a>
-        </tr>
-      </thead>
-    </table>
-    <style>
-      #character-info {
-        width: 100%;
-        border-collapse: collapse;
-      }
-
-      #character-info td {
-        border: 1px solid #ddd;
-        padding: 8px;
-      }
-
-      #player-menu {
-        width: 100%;
-        border-collapse: collapse;
-        position: right;
-        left: 0;
-        width: 100%;
-      }
-
-      #player-menu td {
-        border: 1px solid #ddd;
-        padding: 8px;
-        text-align: center;
-      }
-    </style>
-    <script>
-      // Your saved data (could also come from localStorage or a JSON file)
-      const savedSessions = {
-        session_1: { title: "Campaign 1", details: "Progress: 80% complete." },
-        session_2: { title: "Campaign 2",  details: "Progress: 25% complete." },
-        session_3: { title: "Campaign 3", details: "Status: Just started." }
-      };
-
-      // Retrieve the ID saved by the button click
-      const activeId = sessionStorage.getItem('activeCampaign') || 'session_1';
-      const currentData = savedSessions[activeId];
-
-      // Populate the shared HTML
-      document.getElementById('session-title').textContent = currentData.title;
-      document.getElementById('session-details').textContent = currentData.details;
-    </script>
   </body>
 </html>
 
