@@ -25,6 +25,7 @@ function setUpViewer() {
   const isDM = campaign.dm === me;
   if (isDM) showSessionCode();
 
+  setUpCharacter();
   renderParty();
   setUpPanel("party-panel", "party-toggle", "Party");
   setUpPanel("tool-panel", "tool-toggle", "Tools");
@@ -50,6 +51,78 @@ function showSessionCode() {
   });
 }
 
+// ----- My Character: view + edit, saved per campaign -----
+function setUpCharacter() {
+  const view = document.getElementById("character-view");
+  const form = document.getElementById("character-form");
+  const editButton = document.getElementById("char-edit");
+  const cancelButton = document.getElementById("char-cancel");
+
+  const inputs = {
+    name: document.getElementById("char-name"),
+    initiative: document.getElementById("char-init"),
+    ac: document.getElementById("char-ac"),
+    hp: document.getElementById("char-hp"),
+    hpMax: document.getElementById("char-hp-max"),
+    description: document.getElementById("char-desc")
+  };
+
+  const blank = { name: "", initiative: 0, ac: 10, hp: 10, hpMax: 10, description: "" };
+
+  function myCharacter() {
+    return getCampaignCharacter(campaign.id, me) || blank;
+  }
+
+  function showView() {
+    const character = myCharacter();
+    document.getElementById("char-name-view").textContent = character.name || "No character yet";
+    document.getElementById("char-init-view").textContent = character.initiative;
+    document.getElementById("char-hp-view").textContent = `${character.hp}/${character.hpMax}`;
+    document.getElementById("char-ac-view").textContent = character.ac;
+    document.getElementById("char-desc-view").textContent = character.description || "—";
+    form.hidden = true;
+    view.hidden = false;
+  }
+
+  editButton.addEventListener("click", () => {
+    const character = myCharacter();
+    Object.keys(inputs).forEach(key => (inputs[key].value = character[key]));
+    view.hidden = true;
+    form.hidden = false;
+    inputs.name.focus();
+  });
+
+  cancelButton.addEventListener("click", () => {
+    showView();
+    editButton.focus();
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const number = (input, fallback) => {
+      const value = Number(input.value);
+      return Number.isFinite(value) && input.value !== "" ? value : fallback;
+    };
+
+    const hpMax = Math.max(1, number(inputs.hpMax, 10));
+    const character = {
+      name: inputs.name.value.trim(),
+      initiative: number(inputs.initiative, 0),
+      ac: Math.max(0, number(inputs.ac, 10)),
+      hp: Math.max(0, number(inputs.hp, hpMax)),
+      hpMax: hpMax,
+      description: inputs.description.value.trim()
+    };
+
+    saveCampaignCharacter(campaign.id, character);
+    showView();
+    renderParty();          // party list shows the new name
+    editButton.focus();
+  });
+
+  showView();
+}
+
 // ----- Party list: the DM first, then the players -----
 function renderParty() {
   const list = document.getElementById("party-list");
@@ -62,14 +135,22 @@ function renderParty() {
   people.forEach(person => {
     const item = document.createElement("li");
 
-    const name = document.createElement("span");
-    name.textContent = person.name + (person.name === me ? " (you)" : "");
+    const who = document.createElement("span");
+    who.className = "party-who";
+    who.textContent = person.name + (person.name === me ? " (you)" : "");
+
+    const character = getCampaignCharacter(campaign.id, person.name);
+    if (character && character.name) {
+      const characterName = document.createElement("small");
+      characterName.textContent = character.name;
+      who.append(characterName);
+    }
 
     const badge = document.createElement("span");
     badge.className = person.role === "DM" ? "role-badge role-dm" : "role-badge";
     badge.textContent = person.role;
 
-    item.append(name, badge);
+    item.append(who, badge);
     list.append(item);
   });
 

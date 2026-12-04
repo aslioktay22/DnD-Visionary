@@ -51,14 +51,60 @@
         </section>
 
         <section class="panel-section">
-          <h2 class="panel-title">My Character</h2>
-          <ul class="stat-list">
-            <li><span>Initiative</span> 100</li>
-            <li><span>Description</span> Unknown</li>
-            <li><span>HP</span> 100/100</li>
-            <li><span>AC</span> +10</li>
-          </ul>
-          <button class="btn btn-dark panel-btn" type="button">Edit</button>
+        <h2 class="panel-title">My Character</h2>
+
+        <!-- Viewing -->
+        <div id="character-view">
+            <p class="character-name" id="char-name-view">No character yet</p>
+            <ul class="stat-list">
+            <li><span>Initiative</span> <strong id="char-init-view">0</strong></li>
+            <li><span>HP</span> <strong id="char-hp-view">10/10</strong></li>
+            <li><span>AC</span> <strong id="char-ac-view">10</strong></li>
+            <li><span>Notes</span> <strong id="char-desc-view">—</strong></li>
+            </ul>
+            <button class="btn btn-dark panel-btn" id="char-edit" type="button">Edit</button>
+        </div>
+
+        <!-- Editing -->
+        <form class="character-form" id="character-form" hidden>
+            <div class="field">
+            <label for="char-name">Name</label>
+            <input class="input" id="char-name" maxlength="30" placeholder="e.g. Thalia">
+            </div>
+
+            <div class="form-pair">
+            <div class="field">
+                <label for="char-init">Initiative</label>
+                <input class="input" id="char-init" type="number">
+            </div>
+            <div class="field">
+                <label for="char-ac">AC</label>
+                <input class="input" id="char-ac" type="number" min="0">
+            </div>
+            </div>
+
+            <div class="form-pair">
+            <div class="field">
+                <label for="char-hp">HP</label>
+                <input class="input" id="char-hp" type="number" min="0">
+            </div>
+            <div class="field">
+                <label for="char-hp-max">Max HP</label>
+                <input class="input" id="char-hp-max" type="number" min="1">
+            </div>
+            </div>
+
+            <div class="field">
+            <label for="char-desc">Notes</label>
+            <textarea class="input" id="char-desc" rows="3" maxlength="200"
+                        placeholder="Class, race, anything to remember"></textarea>
+            </div>
+
+            <div class="form-actions">
+            <button class="btn btn-yellow" type="submit">Save</button>
+            <button class="btn btn-dark" type="button" id="char-cancel">Cancel</button>
+            </div>
+        </form>
         </section>
 
         <section class="panel-section">

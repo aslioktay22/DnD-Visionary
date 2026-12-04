@@ -94,3 +94,21 @@ function markPlayed(id) {
     saveCampaigns(campaigns);
   }
 }
+
+// ----- Each player's character inside a campaign -----
+function getCampaignCharacter(campaignId, username) {
+  const campaign = getCampaign(campaignId);
+  if (!campaign || !campaign.characters) return null;
+  return campaign.characters[username] || null;
+}
+
+function saveCampaignCharacter(campaignId, character) {
+  const campaigns = loadCampaigns();
+  const campaign = campaigns.find(c => c.id === campaignId);
+  if (!campaign) return false;
+
+  if (!campaign.characters) campaign.characters = {};
+  campaign.characters[currentUser()] = character;
+  saveCampaigns(campaigns);
+  return true;
+}
