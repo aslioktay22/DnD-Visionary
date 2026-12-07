@@ -1,6 +1,6 @@
 class AccessAPI{
     //sets API starting URL
-    URL = "https://www.dnd5eapi.co/api/2014/"
+    URL = "https://www.dnd5eapi.co/api/2024/"
 
     
     constructor (){};

@@ -1,5 +1,5 @@
 const API_ROOT = "https://www.dnd5eapi.co";
-const API_BASE = "/api/2014/";
+const API_BASE = "/api/2024/";
 
 /* had to use a LOT of searching and overview for this.... */
 
@@ -47,9 +47,9 @@ function readRoute() {
   return { type: "page", path: raw };
 }
 
-// "/api/2014/classes/bard" -> "#classes/bard"
+// "/api/2024/classes/bard" -> "#classes/bard"
 function hrefFor(apiUrl) {
-  return "#" + apiUrl.replace(/^\/api\/(2014\/)?/, "");
+  return "#" + apiUrl.replace(/^\/api\/(2024\/)?/, "");
 }
 
 function parentHash(route) {
