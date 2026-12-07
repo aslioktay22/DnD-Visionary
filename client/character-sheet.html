@@ -8,19 +8,81 @@
     <title>Character Sheet · D&amp;D: Visionary</title>
 </head>
 <body>
-    <!-- Header -->
     <header class="site-header">
-        <a href="main.html" class="logo" data-text="My Characters">
-        My Characters
-        <svg class="sparkles" viewBox="0 0 34 30" aria-hidden="true">
-            <path d="M12 0l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"></path>
-            <path d="M27 14l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"></path>
-        </svg>
+        <a href="character.html" class="logo" data-text="Character Sheet" id="sheet-page-title">
+            Character Sheet
+            <svg class="sparkles" viewBox="0 0 34 30" aria-hidden="true">
+                <path d="M12 0l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"></path>
+                <path d="M27 14l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"></path>
+            </svg>
         </a>
 
-        <nav class="site-nav" aria-label="Main">
-        <a href="main.html" class="pill">Dashboard</a>
+        <nav class="site-nav" aria-label="Sheet Actions">
+            <a href="character-editor.html" class="pill" id="btn-sheet-edit">Edit Character</a>
+            <a href="character.html" class="pill">My Characters</a>
         </nav>
     </header>
+
+    <main class="sheet-page" id="character-sheet">
+        <div class="card sheet-not-found" id="sheet-not-found" hidden>
+            <h2 class="card-title">Character Not Found</h2>
+            <p>We couldn't find that character. Return to your character hub to pick or create one.</p>
+            <a href="character.html" class="btn btn-yellow">Back to My Characters</a>
+        </div>
+
+        <div id="sheet-content" hidden>
+            
+            <div class="card sheet-hero">
+                <img id="sheet-avatar" class="sheet-avatar" src="images/default-avatar.png" alt="Character portrait">
+                <div class="sheet-hero-info">
+                    <div class="sheet-title-row">
+                        <h1 class="sheet-name" id="sheet-name">Character Name</h1>
+                        <span class="role-badge role-dm" id="sheet-ruleset">2024 Rules</span>
+                    </div>
+                    <p class="sheet-subtitle" id="sheet-subtitle">Level 1 Species Class</p>
+                    <div class="sheet-quick-pills" id="sheet-quick-pills"></div>
+                </div>
+            </div>
+
+            <!-- 6 Ability Scores Row -->
+            <div class="sheet-abilities" id="sheet-abilities"></div>
+
+            <!-- Main 2-Column Sheet Grid -->
+            <div class="sheet-grid">
+                <!-- Left Column -->
+                <div class="sheet-col">
+                    <div class="card sheet-card">
+                        <h2 class="card-title">Class, Origin &amp; Feats</h2>
+                        <ul class="sheet-fact-list" id="sheet-origin-list"></ul>
+                    </div>
+
+                    <div class="card sheet-card">
+                        <h2 class="card-title">Physical Appearance</h2>
+                        <ul class="sheet-fact-list" id="sheet-physical-list"></ul>
+                    </div>
+
+                    <div class="card sheet-card">
+                        <h2 class="card-title">Connections</h2>
+                        <ul class="sheet-fact-list" id="sheet-connections-list"></ul>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="sheet-col">
+                    <div class="card sheet-card">
+                        <h2 class="card-title">Personality &amp; Social</h2>
+                        <div class="sheet-text-blocks" id="sheet-social-blocks"></div>
+                    </div>
+
+                    <div class="card sheet-card">
+                        <h2 class="card-title">Backstory</h2>
+                        <p class="sheet-backstory" id="sheet-backstory">No backstory recorded yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/character.js" defer></script>
 </body>
 </html>

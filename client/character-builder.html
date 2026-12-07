@@ -8,19 +8,269 @@
     <title>Character Builder · D&amp;D: Visionary</title>
 </head>
 <body>
-    <!-- Header -->
-    <header class="site-header">
-        <a href="character-builder.html" class="logo" data-text="Character Builder">
-        Character Builder
-        <svg class="sparkles" viewBox="0 0 34 30" aria-hidden="true">
-            <path d="M12 0l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"></path>
-            <path d="M27 14l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"></path>
-        </svg>
-        </a>
+    <header class="site-header builder-header">
+        <div>
+            <a href="character.html" class="logo" data-text="Character Builder" id="builder-page-title">
+                Character Builder
+                <svg class="sparkles" viewBox="0 0 34 30" aria-hidden="true">
+                    <path d="M12 0l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"></path>
+                    <path d="M27 14l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"></path>
+                </svg>
+            </a>
+            <p class="builder-step-subtitle" id="builder-step-subtitle">Step 1: Class</p>
+        </div>
 
-        <nav class="site-nav" aria-label="Main">
-        <a href="main.html" class="pill">Dashboard</a>
+        <nav class="site-nav" aria-label="Builder Actions">
+            <button type="button" class="pill builder-action-btn" id="btn-save-character">Save</button>
+            <a href="character.html" class="pill builder-action-btn" id="btn-quit-builder">Quit</a>
         </nav>
     </header>
+
+    <main class="builder-page">
+        <!-- Character Builder Tabs -->
+        <nav class="builder-tabs" role="tablist" aria-label="Character Creation Steps">
+            <button type="button" class="builder-tab active" role="tab" aria-selected="true" data-step="1">
+                <span class="tab-num">1</span> Class
+            </button>
+            <button type="button" class="builder-tab" role="tab" aria-selected="false" data-step="2">
+                <span class="tab-num">2</span> Background
+            </button>
+            <button type="button" class="builder-tab" role="tab" aria-selected="false" data-step="3">
+                <span class="tab-num">3</span> Physical
+            </button>
+            <button type="button" class="builder-tab" role="tab" aria-selected="false" data-step="4">
+                <span class="tab-num">4</span> Social
+            </button>
+            <button type="button" class="builder-tab" role="tab" aria-selected="false" data-step="5">
+                <span class="tab-num">5</span> Ability Scores
+            </button>
+        </nav>
+
+        <section class="builder-identity-bar" aria-label="Character Identity">
+                <img id="builder-avatar-preview" class="builder-avatar" src="images/default-avatar.png" alt="Character portrait">
+                <div class="builder-name-group">
+                    <label for="char-name">Character Name</label>
+                    <input type="text" id="char-name" class="input" placeholder="Enter character name...">
+                </div>
+                <div class="builder-level-group">
+                    <label for="char-level">Level</label>
+                    <input type="number" id="char-level" class="input" min="1" max="20" value="1">
+                </div>
+            </div>
+
+            <div class="builder-step-nav">
+                <button type="button" class="btn btn-dark" id="btn-prev-step" hidden>Previous Step</button>
+                <button type="button" class="btn btn-yellow" id="btn-next-step">Next Step</button>
+            </div>
+        </section>
+
+        <hr class="builder-divider">
+
+        <!-- STEP 1: CLASS -->
+        <section class="builder-panel" data-panel="1">
+            <div class="builder-search-wrap">
+                <label for="class-search" class="visually-hidden">Search Classes</label>
+                <input type="search" id="class-search" class="input builder-search-input" placeholder="Search Classes...">
+            </div>
+
+            <div class="builder-split">
+                <div id="class-list" class="builder-option-list" role="listbox" aria-label="2024 Classes"></div>
+
+                <aside class="card builder-detail-card" id="class-detail-card">
+                    <h2 class="card-title" id="class-detail-title">Select a Class</h2>
+                    <p id="class-detail-desc">Choose a class from the list to view its 2024 Hit Die, Primary Ability, and Saving Throws.</p>
+                    <ul class="builder-meta-list" id="class-detail-meta"></ul>
+                </aside>
+            </div>
+        </section>
+
+        <!-- STEP 2: BACKGROUND, FEATS, LANGUAGES & STORY -->
+        <section class="builder-panel" data-panel="2" hidden>
+            <div class="builder-grid-2">
+                <div class="card builder-form-card">
+                    <h2 class="card-title">Origin &amp; Mechanics (2024)</h2>
+
+                    <div class="field">
+                        <label for="char-background">Background</label>
+                        <select id="char-background" class="input"></select>
+                    </div>
+                    <p class="hint" id="background-hint"></p>
+
+                    <div class="field">
+                        <label for="char-feat">Origin Feat (from Background)</label>
+                        <select id="char-feat" class="input"></select>
+                    </div>
+
+                    <div class="field" id="human-feat-field" hidden>
+                        <label for="char-human-feat">Bonus Origin Feat (Human Versatile Trait)</label>
+                        <select id="char-human-feat" class="input"></select>
+                    </div>
+
+                    <div class="builder-grid-2-tight">
+                        <div class="field">
+                            <label for="char-lang-1">Language 1 (+ Common)</label>
+                            <select id="char-lang-1" class="input"></select>
+                        </div>
+                        <div class="field">
+                            <label for="char-lang-2">Language 2 (+ Common)</label>
+                            <select id="char-lang-2" class="input"></select>
+                        </div>
+                    </div>
+
+                    <div class="builder-grid-2-tight">
+                        <div class="field">
+                            <label for="char-alignment">Alignment</label>
+                            <select id="char-alignment" class="input">
+                                <option value="Lawful Good">Lawful Good</option>
+                                <option value="Neutral Good">Neutral Good</option>
+                                <option value="Chaotic Good">Chaotic Good</option>
+                                <option value="Lawful Neutral">Lawful Neutral</option>
+                                <option value="True Neutral" selected>True Neutral</option>
+                                <option value="Chaotic Neutral">Chaotic Neutral</option>
+                                <option value="Lawful Evil">Lawful Evil</option>
+                                <option value="Neutral Evil">Neutral Evil</option>
+                                <option value="Chaotic Evil">Chaotic Evil</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="char-lifestyle">Lifestyle</label>
+                            <select id="char-lifestyle" class="input">
+                                <option value="Wretched">Wretched</option>
+                                <option value="Squalid">Squalid</option>
+                                <option value="Poor">Poor</option>
+                                <option value="Modest" selected>Modest</option>
+                                <option value="Comfortable">Comfortable</option>
+                                <option value="Wealthy">Wealthy</option>
+                                <option value="Aristocratic">Aristocratic</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card builder-form-card">
+                    <h2 class="card-title">Connections &amp; Backstory</h2>
+
+                    <div class="field">
+                        <label for="char-organizations">Organizations</label>
+                        <input type="text" id="char-organizations" class="input" placeholder="Guilds, factions, orders...">
+                    </div>
+
+                    <div class="field">
+                        <label for="char-allies">Allies</label>
+                        <input type="text" id="char-allies" class="input" placeholder="Mentors, contacts, companions...">
+                    </div>
+
+                    <div class="field">
+                        <label for="char-enemies">Enemies</label>
+                        <input type="text" id="char-enemies" class="input" placeholder="Rivals, hunted foes, factions...">
+                    </div>
+
+                    <div class="field">
+                        <label for="char-backstory">Backstory</label>
+                        <textarea id="char-backstory" class="input builder-textarea" rows="5" placeholder="Write your character's history..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 3: PHYSICAL FEATURES -->
+        <section class="builder-panel" data-panel="3" hidden>
+            <div class="card builder-form-card">
+                <h2 class="card-title">Species &amp; Physical Appearance</h2>
+
+                <div class="builder-grid-3">
+                    <div class="field">
+                        <label for="char-species">Species (2024)</label>
+                        <select id="char-species" class="input"></select>
+                    </div>
+                    <div class="field">
+                        <label for="char-gender">Gender</label>
+                        <input type="text" id="char-gender" class="input" placeholder="e.g. Female, Male, Non-binary">
+                    </div>
+                    <div class="field">
+                        <label for="char-age">Age (Years)</label>
+                        <input type="number" id="char-age" class="input" min="1" placeholder="e.g. 25">
+                    </div>
+                    <div class="field">
+                        <label for="char-height">Height</label>
+                        <input type="text" id="char-height" class="input" placeholder="e.g. 5'10&quot;">
+                    </div>
+                    <div class="field">
+                        <label for="char-weight">Weight (lbs)</label>
+                        <input type="number" id="char-weight" class="input" min="1" placeholder="e.g. 165">
+                    </div>
+                    <div class="field">
+                        <label for="char-hair">Hair</label>
+                        <input type="text" id="char-hair" class="input" placeholder="e.g. Long, dark brown">
+                    </div>
+                    <div class="field">
+                        <label for="char-skin">Skin</label>
+                        <input type="text" id="char-skin" class="input" placeholder="e.g. Olive, freckled">
+                    </div>
+                    <div class="field">
+                        <label for="char-eyes">Eyes</label>
+                        <input type="text" id="char-eyes" class="input" placeholder="e.g. Emerald green">
+                    </div>
+                    <div class="field">
+                        <label for="char-avatar">Portrait Image URL</label>
+                        <input type="text" id="char-avatar" class="input" value="images/default-avatar.png">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 4: SOCIAL FEATURES -->
+        <section class="builder-panel" data-panel="4" hidden>
+            <div class="card builder-form-card">
+                <h2 class="card-title">Personality &amp; Social Features</h2>
+
+                <div class="builder-grid-2">
+                    <div class="field">
+                        <label for="char-traits">Personality Traits</label>
+                        <textarea id="char-traits" class="input builder-textarea" rows="4" placeholder="How does your character act and speak?"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="char-ideals">Ideals</label>
+                        <textarea id="char-ideals" class="input builder-textarea" rows="4" placeholder="What principles drive your character?"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="char-bonds">Bonds</label>
+                        <textarea id="char-bonds" class="input builder-textarea" rows="4" placeholder="What people, places, or causes tie them to the world?"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="char-flaws">Flaws</label>
+                        <textarea id="char-flaws" class="input builder-textarea" rows="4" placeholder="What weaknesses, vices, or fears hold them back?"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 5: POINT-BUY ABILITY SCORES -->
+        <section class="builder-panel" data-panel="5" hidden>
+            <div class="card builder-form-card">
+                <div class="pointbuy-header">
+                    <div>
+                        <h2 class="card-title">2024 Point-Buy Ability Scores</h2>
+                        <p class="hint">Base scores range from 8 to 15 (27 points total). Apply your 2024 Background bonus (+2/+1 or +1/+1/+1) below.</p>
+                    </div>
+                    <div class="pointbuy-pool">
+                        <span>Points Remaining:</span>
+                        <strong id="points-remaining">27</strong> / 27
+                    </div>
+                </div>
+
+                <div class="bg-asi-bar">
+                    <span class="bg-asi-label">2024 Background Bonus Mode:</span>
+                    <label class="asi-radio"><input type="radio" name="asi-mode" value="2-1" checked> +2 / +1</label>
+                    <label class="asi-radio"><input type="radio" name="asi-mode" value="1-1-1"> +1 / +1 / +1</label>
+                    <button type="button" class="pill btn-reset-scores" id="btn-reset-scores">Reset Scores</button>
+                </div>
+
+                <div class="ability-grid" id="ability-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/character.js" defer></script>
 </body>
 </html>
