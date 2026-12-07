@@ -2413,6 +2413,86 @@ html.in-viewer::-webkit-scrollbar-thumb {
   html.in-viewer { scrollbar-color: var(--color-2) var(--color-1); }
 }
 
+/* My Character */
+.character-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.char-avatar {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--yellow);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.character-head .character-name { margin: 0; }
+
+.character-sub {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.hp-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hp-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: var(--pill);
+  color: var(--dark);
+  font-family: var(--font-button);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hp-btn:hover { background: #FFFFFF; }
+
+.hp-btn:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.char-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.char-actions .btn {
+  min-height: 40px;
+  padding: 0 8px;
+  font-size: 13px;
+}
+
+#char-choose-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#char-choose-form .input { width: 100%; }
+
+/* Character name under each person in the party list */
+.party-list .party-who small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--yellow);
+}
+
 /* Smaller screens: stack everything, map first */
 @media (max-width: 900px) {
   body.page-campaign-viewer {
@@ -2446,3 +2526,69 @@ html.in-viewer::-webkit-scrollbar-thumb {
     padding: 32px 16px;
   }
 }
+
+/* --------------- PAGE: CAMPAIGN CHARACTERS (Tokens) --------------- */
+.cc {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.cc-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 22px;
+}
+
+.cc .hint { margin: 0; }
+
+.cc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 2px solid var(--panel-edge);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.cc-name {
+  font-family: var(--font-button);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--yellow);
+  overflow-wrap: anywhere;
+}
+
+.cc-player {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.cc-stats {
+  font-family: var(--font-button);
+  font-size: 14px;
+}
+
+.cc-card .btn {
+  min-height: 38px;
+  font-size: 14px;
+}
+
+.cc-card .btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.cc .empty-state { padding: 16px 0; font-size: 15px; }

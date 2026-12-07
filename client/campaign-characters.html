@@ -1,13 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" href="images/Favicon.png">
-    <link rel="stylesheet" href="css/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Campaign Characters · D&amp;D: Visionary</title>
+    <link rel="icon" href="images/Favicon.png">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    
+<body class="page-campaign-characters">
+
+    <main class="cc">
+        <h1 class="cc-title">Party Characters</h1>
+        <p class="hint">Place characters on the battlemap as tokens.</p>
+
+        <ul class="cc-list" id="cc-list"></ul>
+
+        <p class="empty-state" id="cc-empty" hidden>
+            No characters yet. Use <strong>Edit</strong> under My Character to create one.
+        </p>
+    </main>
+
+    <script src="js/campaign-data.js"></script>
+    <script src="js/campaign-characters.js"></script>
 </body>
 </html>

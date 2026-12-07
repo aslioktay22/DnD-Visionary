@@ -51,76 +51,112 @@ function showSessionCode() {
   });
 }
 
-// ----- My Character: view + edit, saved per campaign -----
+// ----- My Character: pick one of your characters for this campaign -----
 function setUpCharacter() {
+  const chooseBox = document.getElementById("character-choose");
+  const chooseForm = document.getElementById("char-choose-form");
+  const noneMessage = document.getElementById("char-none");
+  const select = document.getElementById("char-select");
   const view = document.getElementById("character-view");
-  const form = document.getElementById("character-form");
-  const editButton = document.getElementById("char-edit");
-  const cancelButton = document.getElementById("char-cancel");
 
-  const inputs = {
-    name: document.getElementById("char-name"),
-    initiative: document.getElementById("char-init"),
-    ac: document.getElementById("char-ac"),
-    hp: document.getElementById("char-hp"),
-    hpMax: document.getElementById("char-hp-max"),
-    description: document.getElementById("char-desc")
-  };
+  const signed = n => (n >= 0 ? "+" : "") + n;
 
-  const blank = { name: "", initiative: 0, ac: 10, hp: 10, hpMax: 10, description: "" };
+  // Use a character in this campaign (and remove the old one's token if switching)
+  function useCharacter(characterId) {
+    const previous = getCampaignCharacter(campaign.id, me);
+    chooseCampaignCharacter(campaign.id, characterId);
 
-  function myCharacter() {
-    return getCampaignCharacter(campaign.id, me) || blank;
+    if (previous && previous.id !== characterId) {
+      const mapKey = "battlemap-" + campaign.id;
+      try {
+        const map = JSON.parse(localStorage.getItem(mapKey));
+        if (map && map.tokens) {
+          map.tokens = map.tokens.filter(t => t.owner !== me);
+          localStorage.setItem(mapKey, JSON.stringify(map));
+        }
+      } catch (error) {}
+    }
+
+    refresh();
+    renderParty();
   }
 
-  function showView() {
-    const character = myCharacter();
-    document.getElementById("char-name-view").textContent = character.name || "No character yet";
-    document.getElementById("char-init-view").textContent = character.initiative;
+  function showChooser() {
+    const mine = getMyCharacters();
+    select.replaceChildren();
+    mine.forEach(c => {
+      const option = document.createElement("option");
+      option.value = c.id;
+      option.textContent = `${c.name} (Lv ${c.level || 1} ${c.class || ""})`;
+      select.append(option);
+    });
+
+    const current = getCampaignCharacter(campaign.id, me);
+    if (current) select.value = current.id;
+
+    chooseForm.hidden = mine.length === 0;
+    noneMessage.hidden = mine.length > 0;
+    view.hidden = true;
+    chooseBox.hidden = false;
+  }
+
+  function showCharacter(character) {
+    const avatar = document.getElementById("char-avatar");
+    avatar.src = character.avatar || "images/default-avatar.png";
+    avatar.alt = `${character.name}'s portrait`;
+
+    document.getElementById("char-name-view").textContent = character.name;
+    document.getElementById("char-sub-view").textContent =
+      `Level ${character.level} ${character.species || character.race || ""} ${character.class || ""}`;
     document.getElementById("char-hp-view").textContent = `${character.hp}/${character.hpMax}`;
     document.getElementById("char-ac-view").textContent = character.ac;
-    document.getElementById("char-desc-view").textContent = character.description || "—";
-    form.hidden = true;
+    document.getElementById("char-init-view").textContent = signed(character.initiative);
+    document.getElementById("char-sheet-link").href =
+      `character-sheet.html?id=${encodeURIComponent(character.id)}`;
+
+    chooseBox.hidden = true;
     view.hidden = false;
   }
 
-  editButton.addEventListener("click", () => {
-    const character = myCharacter();
-    Object.keys(inputs).forEach(key => (inputs[key].value = character[key]));
-    view.hidden = true;
-    form.hidden = false;
-    inputs.name.focus();
+  function refresh() {
+    const character = getCampaignCharacter(campaign.id, me);
+    if (character) showCharacter(character);
+    else showChooser();
+  }
+
+  document.getElementById("char-choose-btn").addEventListener("click", () => {
+    if (select.value) useCharacter(select.value);
   });
 
-  cancelButton.addEventListener("click", () => {
-    showView();
-    editButton.focus();
+  document.getElementById("char-change").addEventListener("click", showChooser);
+
+  // "+ New Character": remember to come back here after saving
+  document.querySelectorAll(".char-create-link").forEach(link => {
+    link.addEventListener("click", () => {
+      sessionStorage.setItem("returnToCampaign", campaign.id);
+    });
   });
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const number = (input, fallback) => {
-      const value = Number(input.value);
-      return Number.isFinite(value) && input.value !== "" ? value : fallback;
-    };
+  function changeHp(amount) {
+    const character = getCampaignCharacter(campaign.id, me);
+    if (!character) return;
+    setCampaignHp(campaign.id, character.hp + amount);
+    refresh();
+  }
 
-    const hpMax = Math.max(1, number(inputs.hpMax, 10));
-    const character = {
-      name: inputs.name.value.trim(),
-      initiative: number(inputs.initiative, 0),
-      ac: Math.max(0, number(inputs.ac, 10)),
-      hp: Math.max(0, number(inputs.hp, hpMax)),
-      hpMax: hpMax,
-      description: inputs.description.value.trim()
-    };
+  document.getElementById("hp-down").addEventListener("click", () => changeHp(-1));
+  document.getElementById("hp-up").addEventListener("click", () => changeHp(1));
 
-    saveCampaignCharacter(campaign.id, character);
-    showView();
-    renderParty();          // party list shows the new name
-    editButton.focus();
-  });
-
-  showView();
+  // Just came back from the Character Builder? Use the new character.
+  const params = new URLSearchParams(window.location.search);
+  const newCharacterId = params.get("newCharacter");
+  if (newCharacterId && getCharacterById(newCharacterId)) {
+    useCharacter(newCharacterId);
+    // Clean up the address so a refresh doesn't do it again
+    history.replaceState(null, "", `campaign-viewer.html?id=${encodeURIComponent(campaign.id)}`);
+  } else {
+    refresh();
+  }
 }
 
 // ----- Party list: the DM first, then the players -----

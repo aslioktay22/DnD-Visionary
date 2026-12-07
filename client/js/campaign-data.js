@@ -1,7 +1,3 @@
-// ===== Campaign data =====
-// Prototype: saved in this browser's localStorage.
-// Later, only the inside of these functions needs to change for a real server.
-
 const CAMPAIGNS_KEY = "campaigns";
 
 function loadCampaigns() {
@@ -95,20 +91,90 @@ function markPlayed(id) {
   }
 }
 
-// ----- Each player's character inside a campaign -----
-function getCampaignCharacter(campaignId, username) {
-  const campaign = getCampaign(campaignId);
-  if (!campaign || !campaign.characters) return null;
-  return campaign.characters[username] || null;
+// ===== Characters (from the Character Builder) =====
+const CHARACTERS_KEY = "dnd_characters";
+
+// Hit die per class (2024 rules); every other class uses d8
+const HIT_DIE = { Barbarian: 12, Fighter: 10, Paladin: 10, Ranger: 10, Sorcerer: 6, Wizard: 6 };
+
+function getAllCharacters() {
+  try {
+    return JSON.parse(localStorage.getItem(CHARACTERS_KEY)) || [];
+  } catch (error) {
+    return [];
+  }
 }
 
-function saveCampaignCharacter(campaignId, character) {
+// Characters that belong to the logged-in user
+function getMyCharacters() {
+  const me = currentUser();
+  return getAllCharacters().filter(c => !c.owner || c.owner === me);
+}
+
+function getCharacterById(id) {
+  return getAllCharacters().find(c => c.id === id) || null;
+}
+
+function abilityModifier(score) {
+  return Math.floor((Number(score ?? 10) - 10) / 2);
+}
+
+// HP, AC and Initiative worked out from the character's class and scores
+function characterStats(character) {
+  const scores = character.abilityScores || {};
+  const level = Math.max(1, Number(character.level) || 1);
+  const conMod = abilityModifier(scores.CON);
+  const dexMod = abilityModifier(scores.DEX);
+  const hitDie = HIT_DIE[character.class] || 8;
+
+  // Level 1: full hit die + CON. Each level after: average roll + CON (at least 1)
+  const perLevel = Math.max(1, Math.floor(hitDie / 2) + 1 + conMod);
+  const hpMax = Math.max(1, hitDie + conMod) + (level - 1) * perLevel;
+
+  return { level, hpMax, ac: 10 + dexMod, initiative: dexMod };
+}
+
+// ===== Which character each player uses in a campaign =====
+// The campaign only stores { characterId, hp }. Everything else comes from the character.
+function getCampaignCharacter(campaignId, username) {
+  const campaign = getCampaign(campaignId);
+  const entry = campaign && campaign.characters && campaign.characters[username];
+  if (!entry || !entry.characterId) return null;
+
+  const character = getCharacterById(entry.characterId);
+  if (!character) return null;               // the character was deleted
+
+  const stats = characterStats(character);
+  const hp = Math.min(entry.hp ?? stats.hpMax, stats.hpMax);
+  return { ...character, ...stats, hp };
+}
+
+function chooseCampaignCharacter(campaignId, characterId) {
+  const character = getCharacterById(characterId);
+  if (!character) return false;
+
   const campaigns = loadCampaigns();
   const campaign = campaigns.find(c => c.id === campaignId);
   if (!campaign) return false;
 
   if (!campaign.characters) campaign.characters = {};
-  campaign.characters[currentUser()] = character;
+  campaign.characters[currentUser()] = {
+    characterId: characterId,
+    hp: characterStats(character).hpMax      // start at full health
+  };
   saveCampaigns(campaigns);
   return true;
+}
+
+// Change current HP (for damage and healing)
+function setCampaignHp(campaignId, hp) {
+  const campaigns = loadCampaigns();
+  const campaign = campaigns.find(c => c.id === campaignId);
+  const entry = campaign && campaign.characters && campaign.characters[currentUser()];
+  if (!entry) return;
+
+  const character = getCharacterById(entry.characterId);
+  const hpMax = character ? characterStats(character).hpMax : hp;
+  entry.hp = Math.max(0, Math.min(hp, hpMax));
+  saveCampaigns(campaigns);
 }

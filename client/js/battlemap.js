@@ -276,3 +276,18 @@ renderTokens();
 addLog(state.tokens.length
     ? `Map loaded with ${state.tokens.length} token${state.tokens.length === 1 ? "" : "s"}.`
     : "Battlemap ready.");
+
+// ----- Update when another page (like the Tokens tab) changes this map -----
+window.addEventListener("storage", (event) => {
+    if (event.key !== STORAGE_KEY) return;
+
+    const oldIds = new Set(state.tokens.map(t => t.id));
+    state = loadState();
+    applyMapImage();
+    applyGrid();
+    renderTokens();
+
+    state.tokens
+        .filter(t => !oldIds.has(t.id))
+        .forEach(t => addLog(`${t.name} placed on the map.`));
+});
